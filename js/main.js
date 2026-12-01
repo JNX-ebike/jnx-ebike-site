@@ -7,7 +7,7 @@
 // 维护提示：IMG_CDN 里的短哈希对应一次部署版本（避免 CDN 旧缓存）。
 // 以后每次替换图片并重新部署后，把这里的哈希和四个 HTML 内联的哈希同步更新为新 commit 前 8 位，
 // 并在部署后调用 purge.jsdelivr.net 刷新；同步更新 index.html 的 preload 链接。
-const IMG_CDN = 'https://cdn.jsdelivr.net/gh/JNX-ebike/jnx-ebike-site@c1ebf406/';
+const IMG_CDN = 'https://cdn.jsdelivr.net/gh/JNX-ebike/jnx-ebike-site@43b47f05/';
 function cdnImg(path) {
   if (!path || /^(https?:)?\/\//.test(path)) return path;           // 已是绝对 URL 不处理
   if (location.protocol === 'file:') return path;                    // 本地双击预览走原图
