@@ -41,15 +41,15 @@ function injectLayout() {
       <nav class="main-nav" id="main-nav">${navHtml}</nav>
       <div class="header-tools">
         <div class="lang-switch">
-          <button class="lang-btn" id="lang-btn" aria-label="Language">
-            <span id="lang-flag">🇬🇧</span><span class="lang-name" id="lang-code">EN</span>${ICONS.chevronDown}
+          <button class="lang-btn" id="lang-btn" aria-label="Language" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">
+            <span class="lang-name" id="lang-code">EN</span>${ICONS.chevronDown}
           </button>
           <div class="lang-menu" id="lang-menu">
-            ${LANGS.map(l=>`<button data-lang="${l.code}" class="${l.code===currentLang?'active':''}"><span class="flag">${l.flag}</span>${l.label}</button>`).join('')}
+            ${LANGS.map(l=>`<button data-lang="${l.code}" class="${l.code===currentLang?'active':''}">${l.label}</button>`).join('')}
           </div>
         </div>
         <a href="contact.html" class="btn btn-dark" data-i18n="nav.quote"></a>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>`;
@@ -83,7 +83,7 @@ function injectLayout() {
           <h4 data-i18n="footer.contact"></h4>
           <ul>
             <li>${ICONS.map}<span>${COMPANY.addressEn}</span></li>
-            <li>${ICONS.phone}<span>WhatsApp / Phone: <a href="contact.html">Contact</a></span></li>
+            <li>${ICONS.phone}<span>WeChat / Phone: <a href="tel:+8615951022288">${COMPANY.phone}</a> · <a href="${COMPANY.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></span></li>
             <li>${ICONS.mail}<span>Nanjing Juenengxing New Energy Technology Co., Ltd.</span></li>
           </ul>
         </div>
@@ -95,10 +95,15 @@ function injectLayout() {
     </div>
   </footer>`;
 
+  // 页面已内置静态 header/footer 时不重复注入（关 JS 时爬虫/用户仍能看到导航）
   const h = document.getElementById('site-header');
   const f = document.getElementById('site-footer');
-  if (h) h.innerHTML = header;
-  if (f) f.innerHTML = footer;
+  if (h && !h.querySelector('.site-header')) h.innerHTML = header;
+  if (f && !f.querySelector('.site-footer')) f.innerHTML = footer;
+  if (!document.querySelector('.jnx-wa-float')) {
+    document.body.insertAdjacentHTML('beforeend',
+      `<a class="jnx-wa-float" href="${COMPANY.whatsapp}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${ICONS.phone}</a>`);
+  }
 }
 
 // ---------- 产品卡片渲染 ----------
@@ -113,7 +118,7 @@ function productCard2W(p, idx, featured) {
   const tag = featured && idx < 2 ? '<'+'span class="product-tag hot" data-i18n="prod.hot"></span>' : '';
   return `<article class="product-card" data-type="2w">
     <div class="product-media">
-      <img src="${img}" alt="${p.model}" loading="lazy" class="prod-img">
+      <img src="${img}" width="800" height="700" alt="${p.model}" loading="lazy" class="prod-img">
       ${tag}
     </div>
     <div class="product-body">
@@ -140,7 +145,7 @@ function productCard3W(p, idx, tagIdx) {
   const tag = (ti >= 0 && ti < 2) ? '<'+'span class="product-tag hot" data-i18n="prod.hot"></span>' : '';
   return `<article class="product-card" data-type="${p.type}">
     <div class="product-media">
-      <img src="${img}" alt="${p.model}" loading="lazy" class="prod-img">
+      <img src="${img}" width="800" height="700" alt="${p.model}" loading="lazy" class="prod-img">
       ${tag}
     </div>
     <div class="product-body">
@@ -164,7 +169,7 @@ function productCardSpecial(p, idx) {
   const tag = idx < 2 ? '<'+'span class="product-tag hot" data-i18n="prod.new"></span>' : '';
   return `<article class="product-card" data-type="special">
     <div class="product-media">
-      <img src="${p.img}" alt="${p.model}" loading="lazy" class="prod-img">
+      <img src="${p.img}" width="800" height="700" alt="${p.model}" loading="lazy" class="prod-img">
       ${tag}
     </div>
     <div class="product-body">
@@ -233,8 +238,15 @@ function initInteractions() {
   const langBtn = document.getElementById('lang-btn');
   const langMenu = document.getElementById('lang-menu');
   if (langBtn && langMenu) {
-    langBtn.addEventListener('click', e => { e.stopPropagation(); langMenu.classList.toggle('open'); });
-    document.addEventListener('click', () => langMenu.classList.remove('open'));
+    langBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = langMenu.classList.toggle('open');
+      langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      langMenu.classList.remove('open');
+      langBtn.setAttribute('aria-expanded', 'false');
+    });
     langMenu.querySelectorAll('button').forEach(b => {
       b.addEventListener('click', () => setLang(b.dataset.lang));
     });
@@ -244,8 +256,14 @@ function initInteractions() {
   const menuToggle = document.getElementById('menu-toggle');
   const mainNav = document.getElementById('main-nav');
   if (menuToggle && mainNav) {
-    menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> mainNav.classList.remove('open')));
+    menuToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
   }
 
   // 滚动阴影
@@ -254,17 +272,34 @@ function initInteractions() {
 
   // 筛选按钮
   document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
     btn.addEventListener('click', ()=> {
-      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.filter-btn').forEach(b=>{
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       activeFilter = btn.dataset.filter;
       applyFilterState();
     });
   });
 
-  // FAQ 折叠
-  document.querySelectorAll('.faq-q').forEach(q => {
-    q.addEventListener('click', ()=> q.parentElement.classList.toggle('open'));
+  // FAQ 折叠（含键盘可访问状态）
+  document.querySelectorAll('.faq-q').forEach((q, i) => {
+    q.setAttribute('type', 'button');
+    q.setAttribute('aria-expanded', 'false');
+    const answer = q.parentElement.querySelector('.faq-a');
+    if (answer) {
+      if (!answer.id) answer.id = 'faq-a' + (i + 1);
+      q.setAttribute('aria-controls', answer.id);
+      answer.setAttribute('aria-hidden', 'true');
+    }
+    q.addEventListener('click', ()=> {
+      const open = q.parentElement.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (answer) answer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    });
   });
 
   // 询价表单 —— 真实发信（FormSubmit.co AJAX，邮件直达 sales@jnx-ebike.com）
