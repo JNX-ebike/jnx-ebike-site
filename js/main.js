@@ -2,6 +2,23 @@
    JNX EBIKE — 主交互脚本
    ============================================================ */
 
+// ---------- 图片 CDN 加速（jsDelivr，失败自动回退本地原图） ----------
+// 海外源站跨境慢，经 jsDelivr 全球节点加速；本地预览/CDN 异常时回退相对路径。
+const IMG_CDN = 'https://cdn.jsdelivr.net/gh/JNX-ebike/jnx-ebike-site@main/';
+function cdnImg(path) {
+  if (!path || /^(https?:)?\/\//.test(path)) return path;           // 已是绝对 URL 不处理
+  if (location.protocol === 'file:') return path;                    // 本地双击预览走原图
+  return IMG_CDN + path.replace(/^\.\//, '');
+}
+// 图片加载失败时回退到本地同源路径（只回退一次，避免死循环）
+function imgFallback(el) {
+  if (el.dataset.fb) return;
+  el.dataset.fb = '1';
+  const orig = el.getAttribute('src');
+  const rel = orig.indexOf(IMG_CDN) === 0 ? orig.slice(IMG_CDN.length) : orig;
+  el.src = rel;
+}
+
 // ---------- SVG 图标 ----------
 const ICONS = {
   bike: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5L9 7l4-1 2 5h3"/><path d="M9 7l-2.5 6.5h11"/></svg>',
@@ -118,7 +135,7 @@ function productCard2W(p, idx, featured) {
   const tag = featured && idx < 2 ? '<'+'span class="product-tag hot" data-i18n="prod.hot"></span>' : '';
   return `<article class="product-card" data-type="2w">
     <div class="product-media">
-      <img src="${img}" width="800" height="700" alt="${p.model}" loading="lazy" class="prod-img">
+      <img src="${cdnImg(img)}" width="640" height="560" alt="${p.model}" loading="lazy" decoding="async" onerror="imgFallback(this)" class="prod-img">
       ${tag}
     </div>
     <div class="product-body">
@@ -145,7 +162,7 @@ function productCard3W(p, idx, tagIdx) {
   const tag = (ti >= 0 && ti < 2) ? '<'+'span class="product-tag hot" data-i18n="prod.hot"></span>' : '';
   return `<article class="product-card" data-type="${p.type}">
     <div class="product-media">
-      <img src="${img}" width="800" height="700" alt="${p.model}" loading="lazy" class="prod-img">
+      <img src="${cdnImg(img)}" width="640" height="560" alt="${p.model}" loading="lazy" decoding="async" onerror="imgFallback(this)" class="prod-img">
       ${tag}
     </div>
     <div class="product-body">
@@ -169,7 +186,7 @@ function productCardSpecial(p, idx) {
   const tag = idx < 2 ? '<'+'span class="product-tag hot" data-i18n="prod.new"></span>' : '';
   return `<article class="product-card" data-type="special">
     <div class="product-media">
-      <img src="${p.img}" width="800" height="700" alt="${p.model}" loading="lazy" class="prod-img">
+      <img src="${cdnImg(p.img)}" width="640" height="560" alt="${p.model}" loading="lazy" decoding="async" onerror="imgFallback(this)" class="prod-img">
       ${tag}
     </div>
     <div class="product-body">
