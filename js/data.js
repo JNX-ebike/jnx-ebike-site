@@ -8,7 +8,7 @@
 // youtubeId 填入 11 位 YouTube 视频 ID 后，首页视频板块自动切换为嵌入式播放器；
 // 留空则继续播放网站自带的 mp4（当前状态）。
 // 例：youtubeId: "dQw4w9WgXcQ"
-const FACTORY_VIDEO = {
+window.FACTORY_VIDEO = {
   youtubeId: "",
   localSrc: "videos/assembly-teardown.mp4",
   poster: "images/video-poster.jpg"

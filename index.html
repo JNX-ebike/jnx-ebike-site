@@ -193,6 +193,49 @@
           </div>
         </div>
       </div>
+      <script>
+      // Bind play immediately (inline, no waiting for external scripts / DOMContentLoaded)
+      (function () {
+        var video = document.getElementById('factoryVideo');
+        var play = document.getElementById('videoPlay');
+        var embed = document.getElementById('videoEmbed');
+        if (!play) return;
+        function start() {
+          // Read config at click time (data.js loads later in the page)
+          var cfg = window.FACTORY_VIDEO || {};
+          var yt = String(cfg.youtubeId || '').trim();
+          if (yt && embed) {
+            if (!embed.querySelector('iframe')) {
+              var f = document.createElement('iframe');
+              f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+              f.title = 'Factory teardown video';
+              f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+              f.setAttribute('allowfullscreen', '');
+              f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+              embed.appendChild(f);
+              embed.classList.add('is-active');
+              embed.setAttribute('aria-hidden', 'false');
+            }
+            if (video) video.style.display = 'none';
+          } else if (video) {
+            if (!video.src) video.src = cfg.localSrc || 'videos/assembly-teardown.mp4';
+            var p = video.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+          play.classList.add('is-hidden');
+        }
+        play.addEventListener('click', start);
+        play.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
+        });
+        if (video) {
+          video.addEventListener('pause', function () {
+            if (video.currentTime > 0 && !video.ended) play.classList.remove('is-hidden');
+          });
+          video.addEventListener('ended', function () { play.classList.remove('is-hidden'); });
+        }
+      })();
+      </script>
     </section>
 
     <!-- ===== SUCCESS STORY / PAKISTAN ===== -->
