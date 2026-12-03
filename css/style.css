@@ -519,6 +519,42 @@ section { padding-block: 88px; }
   .brand-text strong { font-size: 15px; }
 }
 
+/* ===== Factory teardown video section ===== */
+.video-section { scroll-margin-top: 76px; }
+.video-split { gap: 56px; }
+.video-visual {
+  position: relative;
+  width: min(100%, 380px);
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--primary);
+  box-shadow: 0 18px 50px rgba(8,29,46,.18);
+}
+.video-visual video { width: 100%; height: 100%; object-fit: contain; display: block; background: #06141f; }
+.video-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(8,29,46,.12), rgba(8,29,46,.62));
+  transition: opacity .25s ease;
+}
+.video-play:hover { opacity: .88; }
+.video-play svg { width: 62px; height: 62px; fill: #fff; filter: drop-shadow(0 4px 12px rgba(0,0,0,.35)); }
+.video-play span { font-size: 14px; font-weight: 700; letter-spacing: .5px; }
+.video-play.is-hidden { opacity: 0; pointer-events: none; }
+@media (max-width: 860px) {
+  .video-split { gap: 30px; }
+  .video-visual { width: min(100%, 340px); }
+}
+
 /* ===== WhatsApp floating contact (added for 15951022288) ===== */
 .jnx-wa-float {
   position: fixed;

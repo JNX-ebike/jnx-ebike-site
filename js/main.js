@@ -1,25 +1,17 @@
-/* ============================================================
+﻿/* ============================================================
    JNX EBIKE — 主交互脚本
    ============================================================ */
 
-// ---------- 图片 CDN 加速（jsDelivr，失败自动回退本地原图） ----------
-// 海外源站跨境慢，经 jsDelivr 全球节点加速；本地预览/CDN 异常时回退相对路径。
-// 维护提示：IMG_CDN 里的短哈希对应一次部署版本（避免 CDN 旧缓存）。
-// 以后每次替换图片并重新部署后，把这里的哈希和四个 HTML 内联的哈希同步更新为新 commit 前 8 位，
-// 并在部署后调用 purge.jsdelivr.net 刷新；同步更新 index.html 的 preload 链接。
-const IMG_CDN = 'https://cdn.jsdelivr.net/gh/JNX-ebike/jnx-ebike-site@520153e9/';
-function cdnImg(path) {
-  if (!path || /^(https?:)?\/\//.test(path)) return path;           // 已是绝对 URL 不处理
-  if (location.protocol === 'file:') return path;                    // 本地双击预览走原图
-  return IMG_CDN + path.replace(/^\.\//, '');
-}
-// 图片加载失败时回退到本地同源路径（只回退一次，避免死循环）
-function imgFallback(el) {
-  if (el.dataset.fb) return;
-  el.dataset.fb = '1';
-  const orig = el.getAttribute('src');
-  const rel = orig.indexOf(IMG_CDN) === 0 ? orig.slice(IMG_CDN.length) : orig;
-  el.src = rel;
+// ---------- 图片：同源加载 + WebP 优先，JPG 兜底 ----------
+// 说明：曾用 jsDelivr 加速，但 jsDelivr 对本仓库的图片一律 301 到 raw.githubusercontent.com，
+// 国内访问该域名会超时，浏览器要等失败后才回退，反而比直连更慢，故改回同源。
+// 现在统一输出 WebP（体积约为 JPG 的一半），由 <picture> 自动兜底 JPG。
+function pic(path, alt, w, h, cls) {
+  const jpg = String(path).replace(/^\.\//, '');
+  const webp = jpg.replace(/\.(jpe?g|png)$/i, '.webp');
+  return '<picture><source type="image/webp" srcset="' + webp + '">' +
+    '<img src="' + jpg + '" width="' + w + '" height="' + h + '" alt="' + alt +
+    '" loading="lazy" decoding="async" class="' + cls + '"></picture>';
 }
 
 // ---------- SVG 图标 ----------
@@ -138,7 +130,7 @@ function productCard2W(p, idx, featured) {
   const tag = featured && idx < 2 ? '<'+'span class="product-tag hot" data-i18n="prod.hot"></span>' : '';
   return `<article class="product-card" data-type="2w">
     <div class="product-media">
-      <img src="${cdnImg(img)}" width="640" height="560" alt="${p.model}" loading="lazy" decoding="async" onerror="imgFallback(this)" class="prod-img">
+      ${pic(img, p.model, 720, 480, 'prod-img')}
       ${tag}
     </div>
     <div class="product-body">
@@ -165,7 +157,7 @@ function productCard3W(p, idx, tagIdx) {
   const tag = (ti >= 0 && ti < 2) ? '<'+'span class="product-tag hot" data-i18n="prod.hot"></span>' : '';
   return `<article class="product-card" data-type="${p.type}">
     <div class="product-media">
-      <img src="${cdnImg(img)}" width="640" height="560" alt="${p.model}" loading="lazy" decoding="async" onerror="imgFallback(this)" class="prod-img">
+      ${pic(img, p.model, 720, 480, 'prod-img')}
       ${tag}
     </div>
     <div class="product-body">
@@ -189,7 +181,7 @@ function productCardSpecial(p, idx) {
   const tag = idx < 2 ? '<'+'span class="product-tag hot" data-i18n="prod.new"></span>' : '';
   return `<article class="product-card" data-type="special">
     <div class="product-media">
-      <img src="${cdnImg(p.img)}" width="640" height="560" alt="${p.model}" loading="lazy" decoding="async" onerror="imgFallback(this)" class="prod-img">
+      ${pic(p.img, p.model, 720, 480, 'prod-img')}
       ${tag}
     </div>
     <div class="product-body">
@@ -356,10 +348,35 @@ function initInteractions() {
   }
 }
 
+// Factory video: load on click so the page stays fast
+function initFactoryVideo() {
+  const video = document.getElementById('factoryVideo');
+  const play = document.getElementById('videoPlay');
+  if (!video || !play) return;
+  const start = () => {
+    if (!video.src) {
+      video.src = 'videos/assembly-teardown.mp4';
+      video.load();
+    }
+    play.classList.add('is-hidden');
+    const p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  };
+  play.addEventListener('click', start);
+  play.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
+  });
+  video.addEventListener('pause', () => {
+    if (video.currentTime > 0 && !video.ended) play.classList.remove('is-hidden');
+  });
+  video.addEventListener('ended', () => play.classList.remove('is-hidden'));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   injectLayout();
   applyI18n();       // i18n.js 也监听了，这里重复调用确保动态内容被翻译
   initInteractions();
+  initFactoryVideo();
 });
 
 // 语言切换后重绘产品能力由 i18n.js 中的 applyI18n 调用 renderProducts 完成
