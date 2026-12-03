@@ -348,28 +348,80 @@ function initInteractions() {
   }
 }
 
-// Factory video: load on click so the page stays fast
+// Factory video: embedded player (YouTube) with local mp4 fallback.
+// Configuration lives in FACTORY_VIDEO (js/data.js):
+//   - youtubeId set  -> build a privacy-enhanced YouTube iframe on click
+//   - youtubeId empty -> fall back to the self-hosted mp4
 function initFactoryVideo() {
   const video = document.getElementById('factoryVideo');
   const play = document.getElementById('videoPlay');
-  if (!video || !play) return;
+  const embed = document.getElementById('videoEmbed');
+  if (!play) return;
+
+  const cfg = (typeof FACTORY_VIDEO !== 'undefined') ? FACTORY_VIDEO : {};
+  const ytId = String(cfg.youtubeId || '').trim();
+
+  if (ytId && embed) {
+    // Embedded mode: no video bytes downloaded until the visitor clicks play.
+    if (video) video.style.display = 'none';
+    const start = () => {
+      if (!embed.querySelector('iframe')) {
+        const host = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId);
+        const params = '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+        const frame = document.createElement('iframe');
+        frame.src = host + params;
+        frame.title = 'Factory teardown video';
+        frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        frame.setAttribute('allowfullscreen', '');
+        frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        embed.appendChild(frame);
+        embed.classList.add('is-active');
+        embed.setAttribute('aria-hidden', 'false');
+      }
+      play.classList.add('is-hidden');
+    };
+    play.addEventListener('click', start);
+    play.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
+    });
+    return;
+  }
+
+  // Local mp4, upgraded with the Plyr player (progress bar, speed, fullscreen, PiP).
+  if (!video) return;
+  if (!video.src) video.src = cfg.localSrc || 'videos/assembly-teardown.mp4';
+  let player = null;
+  if (typeof Plyr === 'function') {
+    player = new Plyr(video, {
+      controls: ['play', 'progress', 'current-time', 'mute', 'volume', 'speed', 'fullscreen'],
+      tooltips: { controls: true, seek: true },
+      clickToPlay: true,
+      hideControls: true
+    });
+    // Keep our custom overlay as the primary call-to-action; hide Plyr's own big button
+    // so there is never a double play button.
+    video.addEventListener('playing', () => play.classList.add('is-hidden'));
+  }
   const start = () => {
-    if (!video.src) {
-      video.src = 'videos/assembly-teardown.mp4';
-      video.load();
-    }
     play.classList.add('is-hidden');
-    const p = video.play();
+    const p = player ? player.play() : video.play();
     if (p && typeof p.catch === 'function') p.catch(() => {});
   };
   play.addEventListener('click', start);
   play.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
   });
-  video.addEventListener('pause', () => {
-    if (video.currentTime > 0 && !video.ended) play.classList.remove('is-hidden');
-  });
-  video.addEventListener('ended', () => play.classList.remove('is-hidden'));
+  if (player) {
+    player.on('pause', () => {
+      if (video.currentTime > 0 && !video.ended) play.classList.remove('is-hidden');
+    });
+    player.on('ended', () => play.classList.remove('is-hidden'));
+  } else {
+    video.addEventListener('pause', () => {
+      if (video.currentTime > 0 && !video.ended) play.classList.remove('is-hidden');
+    });
+    video.addEventListener('ended', () => play.classList.remove('is-hidden'));
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {

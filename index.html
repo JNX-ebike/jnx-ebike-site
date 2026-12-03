@@ -30,6 +30,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="vendor/plyr/plyr.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -173,6 +174,7 @@
         <div class="split video-split">
           <div class="video-visual">
             <video id="factoryVideo" controls playsinline preload="none" poster="images/video-poster.jpg" aria-label="General manager disassembling and assembling an electric bike"></video>
+            <div class="video-embed" id="videoEmbed" aria-hidden="true"></div>
             <div class="video-play" id="videoPlay" role="button" tabindex="0" aria-label="Play factory teardown video">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               <span data-i18n="video.play">Watch the teardown</span>
@@ -291,6 +293,7 @@
 
   <script src="js/data.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="vendor/plyr/plyr.min.js"></script>
   <script src="js/main.js"></script>
   <script>
     // 填充图标
