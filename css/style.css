@@ -284,9 +284,18 @@ section { padding-block: 88px; }
   font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 50px; letter-spacing: .3px;
 }
 .product-tag.hot { background: var(--orange); }
-.product-body { padding: 22px; }
+.product-body { padding: 22px; text-align: center; }
 .product-model { font-size: 12px; color: var(--accent-dark); font-weight: 700; letter-spacing: 1px; margin-bottom: 5px; }
-.product-body h3 { font-size: 19px; color: var(--primary); margin-bottom: 14px; font-weight: 700; }
+.product-body h3 { font-size: 19px; color: var(--primary); margin-bottom: 16px; font-weight: 700; }
+.detail-btn {
+  width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 16px; border: 1px solid var(--primary-3); border-radius: 10px;
+  background: transparent; color: var(--primary-3); font-size: 13.5px; font-weight: 700;
+  cursor: pointer; transition: background .25s, color .25s, transform .25s;
+}
+.detail-btn svg { width: 15px; height: 15px; }
+.detail-btn:hover { background: var(--primary-3); color: #fff; transform: translateY(-1px); }
+.detail-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .spec-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px 14px; margin-bottom: 18px; }
 .spec-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-mid); }
 .spec-item svg { width: 16px; height: 16px; color: var(--accent-dark); flex: none; }
@@ -295,6 +304,55 @@ section { padding-block: 88px; }
 .product-foot a:hover { color: var(--accent-dark); }
 .product-foot a svg { width: 15px; height: 15px; }
 .product-foot .moq { font-size: 12px; color: var(--muted); }
+
+/* ---------- 车型详情弹窗 ---------- */
+body.jnx-modal-open { overflow: hidden; }
+.jnx-modal[hidden] { display: none; }
+.jnx-modal { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 24px; }
+.jnx-modal-backdrop { position: absolute; inset: 0; background: rgba(6, 20, 34, .72); backdrop-filter: blur(4px); }
+.jnx-modal-panel {
+  position: relative; width: min(880px, 100%); max-height: min(88vh, 900px); overflow: auto;
+  background: #fff; border-radius: 18px; box-shadow: var(--shadow-lg);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.jnx-modal-close {
+  position: absolute; top: 12px; inset-inline-end: 14px; z-index: 2;
+  width: 34px; height: 34px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.9); color: var(--primary);
+  font-size: 24px; line-height: 1; cursor: pointer; box-shadow: var(--shadow);
+}
+.jnx-modal-close:hover { background: var(--primary); color: #fff; }
+.jnx-modal-media {
+  position: relative; min-height: 380px; display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(145deg, #eef5f9 0%, #dceaf2 100%);
+}
+.jnx-modal-media img.prod-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 28px; box-sizing: border-box;
+}
+.jnx-modal-body { padding: 34px 32px; }
+.jnx-modal-body h3 { font-size: 24px; color: var(--primary); margin-bottom: 18px; font-weight: 700; }
+.jnx-modal-spec-title {
+  font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--accent-dark); margin-bottom: 12px;
+}
+.jnx-modal-specs { display: grid; gap: 10px; margin-bottom: 18px; }
+.jnx-modal-specs .spec-item {
+  display: block; padding: 10px 12px; border-radius: 9px; background: var(--bg-soft);
+  font-size: 13.5px; color: var(--text-mid);
+}
+.jnx-modal-specs b { color: var(--primary); margin-inline-end: 6px; }
+.jnx-modal-note { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+.jnx-modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border); }
+.jnx-modal-foot a.btn { display: inline-flex; align-items: center; gap: 8px; }
+.jnx-modal-foot a svg { width: 15px; height: 15px; }
+.jnx-modal-foot .moq { font-size: 12px; color: var(--muted); }
+@media (max-width: 760px) {
+  .jnx-modal { padding: 12px; }
+  .jnx-modal-panel { grid-template-columns: 1fr; max-height: 92vh; }
+  .jnx-modal-media { min-height: 220px; }
+  .jnx-modal-media img.prod-img { padding: 18px; }
+  .jnx-modal-body { padding: 24px 20px; }
+}
 .text-center { text-align: center; }
 .mt-40 { margin-top: 44px; }
 

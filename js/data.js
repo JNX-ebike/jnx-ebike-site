@@ -10,7 +10,8 @@
 // 例：youtubeId: "dQw4w9WgXcQ"
 window.FACTORY_VIDEO = {
   youtubeId: "",
-  localSrc: "videos/assembly-teardown.mp4",
+  localSrc: "https://cdn.jsdelivr.net/gh/JNX-ebike/jnx-ebike-site@main/videos/assembly-teardown.mp4",
+  localFallback: "videos/assembly-teardown.mp4",
   poster: "images/video-poster.jpg"
 };
 

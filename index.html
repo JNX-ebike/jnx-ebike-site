@@ -26,7 +26,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?rv=20261209a">
   <link rel="stylesheet" href="vendor/plyr/plyr.css">
   <script type="application/ld+json">
   {
@@ -215,7 +215,21 @@
             }
             if (video) video.style.display = 'none';
           } else if (video) {
-            if (!video.src) video.src = cfg.localSrc || 'videos/assembly-teardown.mp4';
+            if (!video.src) {
+              video.src = cfg.localSrc || 'videos/assembly-teardown.mp4';
+              if (cfg.localFallback) {
+                video.addEventListener('error', function onErr() {
+                  video.removeEventListener('error', onErr);
+                  var fallback = new URL(cfg.localFallback, location.href).href;
+                  if (video.src !== fallback) {
+                    video.src = fallback;
+                    video.load();
+                    var p2 = video.play();
+                    if (p2 && typeof p2.catch === 'function') p2.catch(function () {});
+                  }
+                });
+              }
+            }
             var p = video.play();
             if (p && typeof p.catch === 'function') p.catch(function () {});
           }
@@ -332,9 +346,9 @@
 </div>
 
   <script src="js/data.js"></script>
-  <script src="js/i18n.js"></script>
+  <script src="js/i18n.js?rv=20261209a"></script>
   <script src="vendor/plyr/plyr.min.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?rv=20261209a"></script>
   <script>
     // 填充图标
     document.addEventListener('DOMContentLoaded', function(){

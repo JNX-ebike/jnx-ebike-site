@@ -124,80 +124,127 @@ function specVal(v) {
   return (typeof currentLang !== 'undefined' && currentLang === 'zh' && SPEC_ZH[v]) ? SPEC_ZH[v] : v;
 }
 
+// ---------- 车型详情：卡片只显示名称，参数收进详情弹窗 ----------
+const DETAIL_DATA = {};
+let activeDetailId = null;
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function specRows(p, kind) {
+  if (kind === 'special') {
+    return [['spec.battery',p.battery],['spec.motor',p.motor],['spec.brake',p.brake],['spec.tire',p.tire],['spec.size',p.size]];
+  }
+  if (kind === '2w') {
+    return [['spec.battery',p.battery],['spec.motor',p.motor],['spec.brake',p.brake],['spec.tire',p.tire],['spec.extra',p.extra]];
+  }
+  return [['spec.size',p.size],['spec.motor',p.motor],['spec.brake',p.brake],['spec.tire',p.tire],['spec.weight',p.weight]];
+}
+
+function registerDetail(p, kind, img, seriesKey) {
+  const id = kind + '-' + String(p.model).replace(/[^A-Za-z0-9_-]/g, '');
+  DETAIL_DATA[id] = { model: p.model, specs: specRows(p, kind), img: img, seriesKey: seriesKey };
+  return id;
+}
+
+function detailBtn(id) {
+  return '<button type="button" class="detail-btn" data-detail="' + id + '">' +
+    '<span data-i18n="prod.details"></span>' + ICONS.arrowRight + '</button>';
+}
+
+function injectDetailModal() {
+  if (document.getElementById('jnx-detail-modal')) return;
+  document.body.insertAdjacentHTML('beforeend',
+    '<div class="jnx-modal" id="jnx-detail-modal" hidden>' +
+      '<div class="jnx-modal-backdrop" data-close></div>' +
+      '<div class="jnx-modal-panel" role="dialog" aria-modal="true" aria-labelledby="jnx-detail-title">' +
+        '<button type="button" class="jnx-modal-close" data-close aria-label="Close">&times;</button>' +
+        '<div class="jnx-modal-media" id="jnx-detail-media"></div>' +
+        '<div class="jnx-modal-body">' +
+          '<div class="product-model" id="jnx-detail-series"></div>' +
+          '<h3 id="jnx-detail-title"></h3>' +
+          '<div class="jnx-modal-spec-title" data-i18n="prod.specs"></div>' +
+          '<div class="jnx-modal-specs" id="jnx-detail-specs"></div>' +
+          '<p class="jnx-modal-note" data-i18n="pl.hint"></p>' +
+          '<div class="jnx-modal-foot">' +
+            '<a class="btn btn-primary" href="contact.html"><span data-i18n="prod.inquire"></span> ' + ICONS.arrowRight + '</a>' +
+            '<span class="moq" data-i18n="prod.moq"></span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>');
+  const modal = document.getElementById('jnx-detail-modal');
+  modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeDetailModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !modal.hidden) closeDetailModal();
+  });
+}
+
+function renderDetailModal(id) {
+  const d = DETAIL_DATA[id];
+  const modal = document.getElementById('jnx-detail-modal');
+  if (!d || !modal) return;
+  activeDetailId = id;
+  modal.querySelector('#jnx-detail-media').innerHTML = pic(d.img, d.model, 720, 480, 'prod-img');
+  modal.querySelector('#jnx-detail-series').textContent = t(d.seriesKey);
+  modal.querySelector('#jnx-detail-title').textContent = d.model;
+  modal.querySelector('#jnx-detail-specs').innerHTML = d.specs.map(([k, v]) =>
+    '<div class="spec-item"><span><b>' + escapeHtml(t(k)) + '</b>: ' + escapeHtml(specVal(v)) + '</span></div>').join('');
+  modal.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.getAttribute('data-i18n')));
+}
+
+function openDetailModal(id) {
+  const modal = document.getElementById('jnx-detail-modal');
+  if (!modal || !DETAIL_DATA[id]) return;
+  renderDetailModal(id);
+  modal.hidden = false;
+  document.body.classList.add('jnx-modal-open');
+  const closeBtn = modal.querySelector('.jnx-modal-close');
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeDetailModal() {
+  const modal = document.getElementById('jnx-detail-modal');
+  if (!modal) return;
+  modal.hidden = true;
+  document.body.classList.remove('jnx-modal-open');
+  activeDetailId = null;
+}
+
 function productCard2W(p, idx, featured) {
   // 图02起为真实车型图（图01为画册封面，跳过）
   const img = `images/products/bike_2w_${String(idx+2).padStart(2,'0')}.jpg`;
-  const tag = featured && idx < 2 ? '<'+'span class="product-tag hot" data-i18n="prod.hot"></span>' : '';
+  const id = registerDetail(p, '2w', img, 'prod.series2w');
   return `<article class="product-card" data-type="2w">
-    <div class="product-media">
-      ${pic(img, p.model, 720, 480, 'prod-img')}
-      ${tag}
-    </div>
+    <div class="product-media">${pic(img, p.model, 720, 480, 'prod-img')}</div>
     <div class="product-body">
-      <div class="product-model" data-i18n="prod.series2w"></div>
-      <h3>${p.model}</h3>
-      <div class="spec-row">
-        <div class="spec-item">${ICONS.battery}<span><b data-i18n="spec.battery"></b>: ${specVal(p.battery)}</span></div>
-        <div class="spec-item">${ICONS.bolt}<span><b data-i18n="spec.motor"></b>: ${specVal(p.motor)}</span></div>
-        <div class="spec-item">${ICONS.settings}<span><b data-i18n="spec.brake"></b>: ${specVal(p.brake)}</span></div>
-        <div class="spec-item">${ICONS.wrench}<span><b data-i18n="spec.tire"></b>: ${specVal(p.tire)}</span></div>
-      </div>
-      <div class="product-foot">
-        <a href="contact.html"><span data-i18n="prod.inquire"></span> ${ICONS.arrowRight}</a>
-        <span class="moq" data-i18n="prod.moq"></span>
-      </div>
+      <h3>${escapeHtml(p.model)}</h3>
+      ${detailBtn(id)}
     </div>
   </article>`;
 }
 
 function productCard3W(p, idx, tagIdx) {
-  // idx 用于对应原始产品图片，tagIdx 用于按展示顺序决定"热销"角标
+  // idx 用于对应原始产品图片；tagIdx 保留兼容旧调用
   const img = TRI_IMAGES[idx % TRI_IMAGES.length];
-  const ti = (typeof tagIdx === 'number') ? tagIdx : idx;
-  const tag = (ti >= 0 && ti < 2) ? '<'+'span class="product-tag hot" data-i18n="prod.hot"></span>' : '';
+  const id = registerDetail(p, '3w', img, 'prod.series3w');
   return `<article class="product-card" data-type="${p.type}">
-    <div class="product-media">
-      ${pic(img, p.model, 720, 480, 'prod-img')}
-      ${tag}
-    </div>
+    <div class="product-media">${pic(img, p.model, 720, 480, 'prod-img')}</div>
     <div class="product-body">
-      <div class="product-model" data-i18n="prod.series3w"></div>
-      <h3>${p.model}</h3>
-      <div class="spec-row">
-        <div class="spec-item">${ICONS.battery}<span><b data-i18n="spec.motor"></b>: ${specVal(p.motor)}</span></div>
-        <div class="spec-item">${ICONS.settings}<span><b data-i18n="spec.brake"></b>: ${specVal(p.brake)}</span></div>
-        <div class="spec-item">${ICONS.wrench}<span><b data-i18n="spec.tire"></b>: ${specVal(p.tire)}</span></div>
-        <div class="spec-item">${ICONS.truck}<span><b data-i18n="spec.weight"></b>: ${specVal(p.weight)}</span></div>
-      </div>
-      <div class="product-foot">
-        <a href="contact.html"><span data-i18n="prod.inquire"></span> ${ICONS.arrowRight}</a>
-        <span class="moq" data-i18n="prod.moq"></span>
-      </div>
+      <h3>${escapeHtml(p.model)}</h3>
+      ${detailBtn(id)}
     </div>
   </article>`;
 }
 
 function productCardSpecial(p, idx) {
-  const tag = idx < 2 ? '<'+'span class="product-tag hot" data-i18n="prod.new"></span>' : '';
+  const id = registerDetail(p, 'special', p.img, 'prod.seriesSpecial');
   return `<article class="product-card" data-type="special">
-    <div class="product-media">
-      ${pic(p.img, p.model, 720, 480, 'prod-img')}
-      ${tag}
-    </div>
+    <div class="product-media">${pic(p.img, p.model, 720, 480, 'prod-img')}</div>
     <div class="product-body">
-      <div class="product-model" data-i18n="prod.seriesSpecial"></div>
-      <h3>${p.model}</h3>
-      <div class="spec-row">
-        <div class="spec-item">${ICONS.battery}<span><b data-i18n="spec.battery"></b>: ${specVal(p.battery)}</span></div>
-        <div class="spec-item">${ICONS.bolt}<span><b data-i18n="spec.motor"></b>: ${specVal(p.motor)}</span></div>
-        <div class="spec-item">${ICONS.settings}<span><b data-i18n="spec.brake"></b>: ${specVal(p.brake)}</span></div>
-        <div class="spec-item">${ICONS.wrench}<span><b data-i18n="spec.tire"></b>: ${specVal(p.tire)}</span></div>
-        <div class="spec-item">${ICONS.truck}<span><b data-i18n="spec.size"></b>: ${specVal(p.size)}</span></div>
-      </div>
-      <div class="product-foot">
-        <a href="contact.html"><span data-i18n="prod.inquire"></span> ${ICONS.arrowRight}</a>
-        <span class="moq" data-i18n="prod.moq"></span>
-      </div>
+      <h3>${escapeHtml(p.model)}</h3>
+      ${detailBtn(id)}
     </div>
   </article>`;
 }
@@ -230,6 +277,8 @@ function renderProducts() {
     allGrid.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.getAttribute('data-i18n')));
     applyFilterState();
   }
+  // 语言切换时保持详情弹窗内容同步
+  if (activeDetailId) renderDetailModal(activeDetailId);
 }
 
 // ---------- 筛选 ----------
@@ -295,6 +344,15 @@ function initInteractions() {
       activeFilter = btn.dataset.filter;
       applyFilterState();
     });
+  });
+
+  // 车型详情按钮（事件委托，覆盖首页与产品页动态卡片）
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-detail]');
+    if (btn) {
+      e.preventDefault();
+      openDetailModal(btn.getAttribute('data-detail'));
+    }
   });
 
   // FAQ 折叠（含键盘可访问状态）
@@ -371,6 +429,7 @@ function initFactoryVideo() {
 
 document.addEventListener('DOMContentLoaded', () => {
   injectLayout();
+  injectDetailModal();
   applyI18n();       // i18n.js 也监听了，这里重复调用确保动态内容被翻译
   initInteractions();
   initFactoryVideo();
