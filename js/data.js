@@ -136,6 +136,132 @@ const BIKES_OFFER = [
   { model:"威卡160", config:"鸿润达1000W电机 18管控制器 一体变档160 37外簧减震 前375-12 后400-12 一脚三刹 钢板门芯钢板底工程斗", note:"", img:"images/products/offer_24.jpg" }
 ];
 
+// ---------- 2026 特惠三轮车配置多语言 (en/ru/ar/fr) ----------
+// 24 款共用 20 组配置译文；中文原文保留在 BIKES_OFFER.config / note 中
+const OFFER_CFG_KEY = {
+  "吉利110一代":0, "吉利110":1, "吉祥110":1, "爬坡王130":2, "爬坡王150":3, "爬坡王160":4,
+  "幻神130":5, "幻神150":6, "幻神160":7, "幻影130":8, "幻影150":9, "幻影160":10, "利剑150":10,
+  "威龙150":11, "威龙160":11, "战舰150":12, "战舰160":12, "战马160":13, "战神二代160":14,
+  "战狼160自卸":15, "霸王龙160自卸":16, "霸道180":17, "威龙180":18, "威卡160":19
+};
+const OFFER_L10N = {
+  en: {
+    cfg: [
+      "Jusong 500W permanent-magnet motor; split-type 130 gearbox; 15-tube controller; 31mm internal-spring shock absorber (700mm); front and rear 300-12 round tyres; Dongyue steel-belted tyres; single-pedal triple brake",
+      "HongrunDa 500W motor; split-type 130 geared transmission; 12-tube controller; 31mm internal-spring shock absorber (700mm); front and rear 300-12 round tyres; single-pedal triple brake",
+      "HongrunDa 650W motor; 15-tube controller; split-type 130 gearbox; 31mm internal-spring shock absorber; front 300-12 and rear 350-12 round tyres; single-pedal triple brake; steel door core and steel floor",
+      "HongrunDa 800W motor; 18-tube controller; integrated 160 gearbox; 37mm external-spring shock absorber; front 375-12 and rear 400-12 round tyres; single-pedal triple brake; steel door core and steel floor",
+      "800W motor; 18-tube controller; integrated 160 gearbox; 37mm external-spring shock absorber (720mm); front 375-12 and rear 400-12 round tyres; single-pedal triple brake; steel door core and steel floor",
+      "HongrunDa 650W 35H motor; 15-tube controller; split-type 130 gearbox; 31mm internal-spring shock absorber; front 300-12 and rear 350-12 round tyres; single-pedal triple brake; 0.7mm Jixiang door core and 0.8mm steel floor",
+      "HongrunDa 800W 40H motor; 18-tube controller; integrated 160 gearbox; 37mm external-spring shock absorber; front 375-12 and rear 400-12 round tyres; four-beam frame; single-pedal triple brake; 0.7mm Jixiang door core and 0.8mm steel floor",
+      "HongrunDa 800W 40H motor; 18-tube controller; integrated 160 gearbox; 37mm external-spring shock absorber (720mm); front 375-12 and rear 400-12 round tyres; four-beam frame; single-pedal triple brake; 0.7mm Jixiang door core and 0.8mm steel floor",
+      "HongrunDa 650W 35H motor; 15-tube controller; split-type 130 gearbox; 31mm internal-spring shock absorber; front 300-12 and rear 350-12 round tyres; single-pedal triple brake; 0.8mm flat door core and 0.8mm steel floor",
+      "HongrunDa 800W 40H motor; 18-tube controller; integrated 160 gearbox; 37mm external-spring shock absorber; front 375-12 and rear 400-12 round tyres; four-beam frame; single-pedal triple brake; 0.8mm flat door core and 0.8mm steel floor",
+      "HongrunDa 800W 40H motor; 18-tube controller; integrated 160 gearbox; 37mm external-spring shock absorber (720mm); front 375-12 and rear 400-12 round tyres; four-beam frame; single-pedal triple brake; 0.8mm flat door core and 0.8mm steel floor",
+      "HongrunDa 1000W motor; 18-tube controller; integrated 160 gearbox; 37mm external-spring shock absorber; front 375-12 and rear 400-12; single-pedal triple brake; heavy-duty cargo bed with steel door core and steel floor; large hand-crank windows",
+      "HongrunDa 800W motor; 18-tube controller; integrated 160 gearbox; 37mm external-spring shock absorber; high-torque front 375-12 and rear 400-12; single-pedal triple brake",
+      "HongrunDa 1000W 50H motor; dual 18-tube controllers; integrated 160 gearbox with full-floating 18-tooth drive; 37mm external-spring shock absorber; front 375-12 and rear 400-12 flat tyres; four-beam frame; single-pedal triple brake",
+      "HongrunDa 1000W 50H motor; Jusong 18-tube controller; integrated 160 full-floating gearbox; 37mm external-spring shock absorber; high-torque front 375-12 and rear 400-12 steel-belted tyres; single-pedal triple brake; 420 steel door core and steel floor; one-piece stamped frame",
+      "HongrunDa 1000W motor; Jusong 18-tube controller; integrated 160 full-floating gearbox; 37mm external-spring shock absorber; high-torque front 375-12 and rear 400-12 steel-belted tyres; single-pedal triple brake; 420 steel door core and steel floor",
+      "HongrunDa 1000W 50H motor; Jusong dual 18-tube controllers; integrated 160 full-floating gearbox; 37mm external-spring shock absorber; high-torque front 375-12 and rear 400-12 steel-belted tyres; single-pedal triple brake; 500 steel door core and steel floor",
+      "HongrunDa 1500W motor; 24-tube controller; integrated 180 full-floating gearbox; 43mm external-spring shock absorber; high-torque front 400-12 and rear 450-12 flat-top steel-belted tyres; single-pedal triple brake; steel door core and steel floor; three doors of equal height",
+      "HongrunDa 1500W motor; 24-tube controller; integrated 180 full-floating gearbox; 43mm external-spring shock absorber; high-torque front 400-12 and rear 450-12 flat-top steel-belted tyres; single-pedal triple brake; steel door core and steel floor; three doors of equal height",
+      "HongrunDa 1000W motor; 18-tube controller; integrated 160 gearbox; 37mm external-spring shock absorber; front 375-12 and rear 400-12; single-pedal triple brake; heavy-duty cargo bed with steel door core and steel floor"
+    ],
+    note: { "": "", "可加简易棚": "Optional simple canopy available", "简易棚加300": "Simple canopy: +300", "450锰钢门芯加150    500锰钢门芯加180": "450 manganese-steel door core: +150; 500 manganese-steel door core: +180" }
+  },
+  ru: {
+    cfg: [
+      "Двигатель Jusong 500 Вт с постоянными магнитами; коробка передач раздельного типа 130; 15-транзисторный контроллер; амортизатор 31 мм с внутренней пружиной (700 мм); круглые шины 300-12 спереди и сзади; шины Dongyue с металлическим кордом; тройной тормоз с одной педалью",
+      "Двигатель HongrunDa 500 Вт; раздельная коробка передач 130; 12-транзисторный контроллер; амортизатор 31 мм с внутренней пружиной (700 мм); круглые шины 300-12 спереди и сзади; тройной тормоз с одной педалью",
+      "Двигатель HongrunDa 650 Вт; 15-транзисторный контроллер; раздельная коробка передач 130; амортизатор 31 мм с внутренней пружиной; круглые шины 300-12 спереди и 350-12 сзади; тройной тормоз с одной педалью; стальная дверная панель и стальной пол",
+      "Двигатель HongrunDa 800 Вт; 18-транзисторный контроллер; интегрированная коробка 160; амортизатор 37 мм с внешней пружиной; круглые шины 375-12 спереди и 400-12 сзади; тройной тормоз с одной педалью; стальная дверная панель и стальной пол",
+      "Двигатель 800 Вт; 18-транзисторный контроллер; интегрированная коробка 160; амортизатор 37 мм с внешней пружиной (720 мм); круглые шины 375-12 спереди и 400-12 сзади; тройной тормоз с одной педалью; стальная дверная панель и стальной пол",
+      "Двигатель HongrunDa 650 Вт 35H; 15-транзисторный контроллер; раздельная коробка 130; амортизатор 31 мм с внутренней пружиной; круглые шины 300-12 спереди и 350-12 сзади; тройной тормоз с одной педалью; дверная панель Jixiang 0,7 мм и стальной пол 0,8 мм",
+      "Двигатель HongrunDa 800 Вт 40H; 18-транзисторный контроллер; интегрированная коробка 160; амортизатор 37 мм с внешней пружиной; круглые шины 375-12 спереди и 400-12 сзади; рама из четырёх балок; тройной тормоз с одной педалью; дверная панель Jixiang 0,7 мм и стальной пол 0,8 мм",
+      "Двигатель HongrunDa 800 Вт 40H; 18-транзисторный контроллер; интегрированная коробка 160; амортизатор 37 мм с внешней пружиной (720 мм); круглые шины 375-12 спереди и 400-12 сзади; рама из четырёх балок; тройной тормоз с одной педалью; дверная панель Jixiang 0,7 мм и стальной пол 0,8 мм",
+      "Двигатель HongrunDa 650 Вт 35H; 15-транзисторный контроллер; раздельная коробка 130; амортизатор 31 мм с внутренней пружиной; круглые шины 300-12 спереди и 350-12 сзади; тройной тормоз с одной педалью; плоская дверная панель 0,8 мм и стальной пол 0,8 мм",
+      "Двигатель HongrunDa 800 Вт 40H; 18-транзисторный контроллер; интегрированная коробка 160; амортизатор 37 мм с внешней пружиной; круглые шины 375-12 спереди и 400-12 сзади; рама из четырёх балок; тройной тормоз с одной педалью; плоская дверная панель 0,8 мм и стальной пол 0,8 мм",
+      "Двигатель HongrunDa 800 Вт 40H; 18-транзисторный контроллер; интегрированная коробка 160; амортизатор 37 мм с внешней пружиной (720 мм); круглые шины 375-12 спереди и 400-12 сзади; рама из четырёх балок; тройной тормоз с одной педалью; плоская дверная панель 0,8 мм и стальной пол 0,8 мм",
+      "Двигатель HongrunDa 1000 Вт; 18-транзисторный контроллер; интегрированная коробка 160; амортизатор 37 мм с внешней пружиной; шины 375-12 спереди и 400-12 сзади; тройной тормоз с одной педалью; усиленный грузовой кузов со стальной дверной панелью и стальным полом; большие окна с ручным подъёмом",
+      "Двигатель HongrunDa 800 Вт; 18-транзисторный контроллер; интегрированная коробка 160; амортизатор 37 мм с внешней пружиной; шины с повышенным крутящим моментом 375-12 спереди и 400-12 сзади; тройной тормоз с одной педалью",
+      "Двигатель HongrunDa 1000 Вт 50H; два 18-транзисторных контроллера; интегрированная коробка 160 с полностью разгруженной 18-зубой передачей; амортизатор 37 мм с внешней пружиной; плоские шины 375-12 спереди и 400-12 сзади; рама из четырёх балок; тройной тормоз с одной педалью",
+      "Двигатель HongrunDa 1000 Вт 50H; 18-транзисторный контроллер Jusong; интегрированная полностью разгруженная коробка 160; амортизатор 37 мм с внешней пружиной; шины с металлическим кордом и повышенным крутящим моментом 375-12 спереди и 400-12 сзади; тройной тормоз с одной педалью; дверная панель и пол из стали 420; цельноштампованная рама",
+      "Двигатель HongrunDa 1000 Вт; 18-транзисторный контроллер Jusong; интегрированная полностью разгруженная коробка 160; амортизатор 37 мм с внешней пружиной; шины с металлическим кордом и повышенным крутящим моментом 375-12 спереди и 400-12 сзади; тройной тормоз с одной педалью; дверная панель и пол из стали 420",
+      "Двигатель HongrunDa 1000 Вт 50H; два 18-транзисторных контроллера Jusong; интегрированная полностью разгруженная коробка 160; амортизатор 37 мм с внешней пружиной; шины с металлическим кордом и повышенным крутящим моментом 375-12 спереди и 400-12 сзади; тройной тормоз с одной педалью; дверная панель и пол из стали 500",
+      "Двигатель HongrunDa 1500 Вт; 24-транзисторный контроллер; интегрированная полностью разгруженная коробка 180; амортизатор 43 мм с внешней пружиной; шины с плоским протектором и металлическим кордом 400-12 спереди и 450-12 сзади, повышенный крутящий момент; тройной тормоз с одной педалью; стальная дверная панель и стальной пол; три двери одинаковой высоты",
+      "Двигатель HongrunDa 1500 Вт; 24-транзисторный контроллер; интегрированная полностью разгруженная коробка 180; амортизатор 43 мм с внешней пружиной; шины с плоским протектором и металлическим кордом 400-12 спереди и 450-12 сзади, повышенный крутящий момент; тройной тормоз с одной педалью; стальная дверная панель и стальной пол; три двери одинаковой высоты",
+      "Двигатель HongrunDa 1000 Вт; 18-транзисторный контроллер; интегрированная коробка 160; амортизатор 37 мм с внешней пружиной; шины 375-12 спереди и 400-12 сзади; тройной тормоз с одной педалью; усиленный грузовой кузов со стальной дверной панелью и стальным полом"
+    ],
+    note: { "": "", "可加简易棚": "Возможна установка простого тента", "简易棚加300": "Простой тент: доплата 300", "450锰钢门芯加150    500锰钢门芯加180": "Дверная панель из марганцовистой стали 450: доплата 150; 500: доплата 180" }
+  },
+  ar: {
+    cfg: [
+      "محرك Jusong 500 واط مغناطيس دائم؛ علبة تروس منفصلة 130؛ وحدة تحكم 15 ترانزستور؛ مساعد صدمات 31 مم بنوابض داخلية (700 مم)؛ إطارات دائرية 300-12 أمامية وخلفية؛ إطارات Dongyue بسلك فولاذي؛ فرامل ثلاثية بدواسة واحدة",
+      "محرك HongrunDa 500 واط؛ علبة تروس منفصلة 130؛ وحدة تحكم 12 ترانزستور؛ مساعد صدمات 31 مم بنوابض داخلية (700 مم)؛ إطارات دائرية 300-12 أمامية وخلفية؛ فرامل ثلاثية بدواسة واحدة",
+      "محرك HongrunDa 650 واط؛ وحدة تحكم 15 ترانزستور؛ علبة تروس منفصلة 130؛ مساعد صدمات 31 مم بنوابض داخلية؛ إطارات دائرية 300-12 أمامية و350-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ باب فولاذي وأرضية فولاذية",
+      "محرك HongrunDa 800 واط؛ وحدة تحكم 18 ترانزستور؛ علبة تروس مدمجة 160؛ مساعد صدمات 37 مم بنوابض خارجية؛ إطارات دائرية 375-12 أمامية و400-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ باب فولاذي وأرضية فولاذية",
+      "محرك 800 واط؛ وحدة تحكم 18 ترانزستور؛ علبة تروس مدمجة 160؛ مساعد صدمات 37 مم بنوابض خارجية (720 مم)؛ إطارات دائرية 375-12 أمامية و400-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ باب فولاذي وأرضية فولاذية",
+      "محرك HongrunDa 650 واط 35H؛ وحدة تحكم 15 ترانزستور؛ علبة تروس منفصلة 130؛ مساعد صدمات 31 مم بنوابض داخلية؛ إطارات دائرية 300-12 أمامية و350-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ باب Jixiang بسماكة 0.7 مم وأرضية فولاذية 0.8 مم",
+      "محرك HongrunDa 800 واط 40H؛ وحدة تحكم 18 ترانزستور؛ علبة تروس مدمجة 160؛ مساعد صدمات 37 مم بنوابض خارجية؛ إطارات دائرية 375-12 أمامية و400-12 خلفية؛ هيكل بأربع عوارض؛ فرامل ثلاثية بدواسة واحدة؛ باب Jixiang بسماكة 0.7 مم وأرضية فولاذية 0.8 مم",
+      "محرك HongrunDa 800 واط 40H؛ وحدة تحكم 18 ترانزستور؛ علبة تروس مدمجة 160؛ مساعد صدمات 37 مم بنوابض خارجية (720 مم)؛ إطارات دائرية 375-12 أمامية و400-12 خلفية؛ هيكل بأربع عوارض؛ فرامل ثلاثية بدواسة واحدة؛ باب Jixiang بسماكة 0.7 مم وأرضية فولاذية 0.8 مم",
+      "محرك HongrunDa 650 واط 35H؛ وحدة تحكم 15 ترانزستور؛ علبة تروس منفصلة 130؛ مساعد صدمات 31 مم بنوابض داخلية؛ إطارات دائرية 300-12 أمامية و350-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ باب مسطح 0.8 مم وأرضية فولاذية 0.8 مم",
+      "محرك HongrunDa 800 واط 40H؛ وحدة تحكم 18 ترانزستور؛ علبة تروس مدمجة 160؛ مساعد صدمات 37 مم بنوابض خارجية؛ إطارات دائرية 375-12 أمامية و400-12 خلفية؛ هيكل بأربع عوارض؛ فرامل ثلاثية بدواسة واحدة؛ باب مسطح 0.8 مم وأرضية فولاذية 0.8 مم",
+      "محرك HongrunDa 800 واط 40H؛ وحدة تحكم 18 ترانزستور؛ علبة تروس مدمجة 160؛ مساعد صدمات 37 مم بنوابض خارجية (720 مم)؛ إطارات دائرية 375-12 أمامية و400-12 خلفية؛ هيكل بأربع عوارض؛ فرامل ثلاثية بدواسة واحدة؛ باب مسطح 0.8 مم وأرضية فولاذية 0.8 مم",
+      "محرك HongrunDa 1000 واط؛ وحدة تحكم 18 ترانزستور؛ علبة تروس مدمجة 160؛ مساعد صدمات 37 مم بنوابض خارجية؛ إطارات 375-12 أمامية و400-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ صندوق شحن معزز بباب فولاذي وأرضية فولاذية؛ نوافذ كبيرة بذراع يدوي",
+      "محرك HongrunDa 800 واط؛ وحدة تحكم 18 ترانزستور؛ علبة تروس مدمجة 160؛ مساعد صدمات 37 مم بنوابض خارجية؛ إطارات عزم دوران مرتفع 375-12 أمامية و400-12 خلفية؛ فرامل ثلاثية بدواسة واحدة",
+      "محرك HongrunDa 1000 واط 50H؛ وحدتا تحكم 18 ترانزستور؛ علبة تروس 160 بتعليق كامل و18 سنًا؛ مساعد صدمات 37 مم بنوابض خارجية؛ إطارات مسطحة 375-12 أمامية و400-12 خلفية؛ هيكل بأربع عوارض؛ فرامل ثلاثية بدواسة واحدة",
+      "محرك HongrunDa 1000 واط 50H؛ وحدة تحكم Jusong 18 ترانزستور؛ علبة تروس 160 بتعليق كامل؛ مساعد صدمات 37 مم بنوابض خارجية؛ إطارات بسلك فولاذي وعزم دوران مرتفع 375-12 أمامية و400-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ باب وأرضية من فولاذ 420؛ هيكل مختوم قطعة واحدة",
+      "محرك HongrunDa 1000 واط؛ وحدة تحكم Jusong 18 ترانزستور؛ علبة تروس 160 بتعليق كامل؛ مساعد صدمات 37 مم بنوابض خارجية؛ إطارات بسلك فولاذي وعزم دوران مرتفع 375-12 أمامية و400-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ باب وأرضية من فولاذ 420",
+      "محرك HongrunDa 1000 واط 50H؛ وحدتا تحكم Jusong 18 ترانزستور؛ علبة تروس 160 بتعليق كامل؛ مساعد صدمات 37 مم بنوابض خارجية؛ إطارات بسلك فولاذي وعزم دوران مرتفع 375-12 أمامية و400-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ باب وأرضية من فولاذ 500",
+      "محرك HongrunDa 1500 واط؛ وحدة تحكم 24 ترانزستور؛ علبة تروس 180 بتعليق كامل؛ مساعد صدمات 43 مم بنوابض خارجية؛ إطارات بسلك فولاذي وسطح مسطح وعزم دوران مرتفع 400-12 أمامية و450-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ باب فولاذي وأرضية فولاذية؛ ثلاثة أبواب بنفس الارتفاع",
+      "محرك HongrunDa 1500 واط؛ وحدة تحكم 24 ترانزستور؛ علبة تروس 180 بتعليق كامل؛ مساعد صدمات 43 مم بنوابض خارجية؛ إطارات بسلك فولاذي وسطح مسطح وعزم دوران مرتفع 400-12 أمامية و450-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ باب فولاذي وأرضية فولاذية؛ ثلاثة أبواب بنفس الارتفاع",
+      "محرك HongrunDa 1000 واط؛ وحدة تحكم 18 ترانزستور؛ علبة تروس مدمجة 160؛ مساعد صدمات 37 مم بنوابض خارجية؛ إطارات 375-12 أمامية و400-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ صندوق شحن معزز بباب فولاذي وأرضية فولاذية"
+    ],
+    note: { "": "", "可加简易棚": "يتوفر مظلة بسيطة اختيارية", "简易棚加300": "مظلة بسيطة: +300", "450锰钢门芯加150    500锰钢门芯加180": "باب فولاذ المنغنيز 450: +150؛ باب فولاذ المنغنيز 500: +180" }
+  },
+  fr: {
+    cfg: [
+      "Moteur Jusong 500 W à aimants permanents; boîte de vitesses séparée 130; contrôleur 15 transistors; amortisseur 31 mm à ressort interne (700 mm); pneus ronds 300-12 avant et arrière; pneus ceinturés acier Dongyue; triple frein à une pédale",
+      "Moteur HongrunDa 500 W; boîte de vitesses séparée 130; contrôleur 12 transistors; amortisseur 31 mm à ressort interne (700 mm); pneus ronds 300-12 avant et arrière; triple frein à une pédale",
+      "Moteur HongrunDa 650 W; contrôleur 15 transistors; boîte de vitesses séparée 130; amortisseur 31 mm à ressort interne; pneus ronds 300-12 avant et 350-12 arrière; triple frein à une pédale; porte acier et plancher acier",
+      "Moteur HongrunDa 800 W; contrôleur 18 transistors; boîte intégrée 160; amortisseur 37 mm à ressort externe; pneus ronds 375-12 avant et 400-12 arrière; triple frein à une pédale; porte acier et plancher acier",
+      "Moteur 800 W; contrôleur 18 transistors; boîte intégrée 160; amortisseur 37 mm à ressort externe (720 mm); pneus ronds 375-12 avant et 400-12 arrière; triple frein à une pédale; porte acier et plancher acier",
+      "Moteur HongrunDa 650 W 35H; contrôleur 15 transistors; boîte séparée 130; amortisseur 31 mm à ressort interne; pneus ronds 300-12 avant et 350-12 arrière; triple frein à une pédale; porte Jixiang 0,7 mm et plancher acier 0,8 mm",
+      "Moteur HongrunDa 800 W 40H; contrôleur 18 transistors; boîte intégrée 160; amortisseur 37 mm à ressort externe; pneus ronds 375-12 avant et 400-12 arrière; châssis à quatre longerons; triple frein à une pédale; porte Jixiang 0,7 mm et plancher acier 0,8 mm",
+      "Moteur HongrunDa 800 W 40H; contrôleur 18 transistors; boîte intégrée 160; amortisseur 37 mm à ressort externe (720 mm); pneus ronds 375-12 avant et 400-12 arrière; châssis à quatre longerons; triple frein à une pédale; porte Jixiang 0,7 mm et plancher acier 0,8 mm",
+      "Moteur HongrunDa 650 W 35H; contrôleur 15 transistors; boîte séparée 130; amortisseur 31 mm à ressort interne; pneus ronds 300-12 avant et 350-12 arrière; triple frein à une pédale; porte plate 0,8 mm et plancher acier 0,8 mm",
+      "Moteur HongrunDa 800 W 40H; contrôleur 18 transistors; boîte intégrée 160; amortisseur 37 mm à ressort externe; pneus ronds 375-12 avant et 400-12 arrière; châssis à quatre longerons; triple frein à une pédale; porte plate 0,8 mm et plancher acier 0,8 mm",
+      "Moteur HongrunDa 800 W 40H; contrôleur 18 transistors; boîte intégrée 160; amortisseur 37 mm à ressort externe (720 mm); pneus ronds 375-12 avant et 400-12 arrière; châssis à quatre longerons; triple frein à une pédale; porte plate 0,8 mm et plancher acier 0,8 mm",
+      "Moteur HongrunDa 1000 W; contrôleur 18 transistors; boîte intégrée 160; amortisseur 37 mm à ressort externe; pneus 375-12 avant et 400-12 arrière; triple frein à une pédale; benne renforcée avec porte acier et plancher acier; vitres à manivelle de grande taille",
+      "Moteur HongrunDa 800 W; contrôleur 18 transistors; boîte intégrée 160; amortisseur 37 mm à ressort externe; pneus 375-12 avant et 400-12 arrière à couple élevé; triple frein à une pédale",
+      "Moteur HongrunDa 1000 W 50H; doubles contrôleurs 18 transistors; boîte 160 à transmission flottante intégrale 18 dents; amortisseur 37 mm à ressort externe; pneus plats 375-12 avant et 400-12 arrière; châssis à quatre longerons; triple frein à une pédale",
+      "Moteur HongrunDa 1000 W 50H; contrôleur Jusong 18 transistors; boîte 160 intégrale flottante; amortisseur 37 mm à ressort externe; pneus ceinturés acier à couple élevé 375-12 avant et 400-12 arrière; triple frein à une pédale; porte et plancher en acier 420; châssis embouti d'une seule pièce",
+      "Moteur HongrunDa 1000 W; contrôleur Jusong 18 transistors; boîte 160 intégrale flottante; amortisseur 37 mm à ressort externe; pneus ceinturés acier à couple élevé 375-12 avant et 400-12 arrière; triple frein à une pédale; porte et plancher en acier 420",
+      "Moteur HongrunDa 1000 W 50H; doubles contrôleurs Jusong 18 transistors; boîte 160 intégrale flottante; amortisseur 37 mm à ressort externe; pneus ceinturés acier à couple élevé 375-12 avant et 400-12 arrière; triple frein à une pédale; porte et plancher en acier 500",
+      "Moteur HongrunDa 1500 W; contrôleur 24 transistors; boîte 180 intégrale flottante; amortisseur 43 mm à ressort externe; pneus ceinturés acier à surface plate et couple élevé 400-12 avant et 450-12 arrière; triple frein à une pédale; porte acier et plancher acier; trois portes de même hauteur",
+      "Moteur HongrunDa 1500 W; contrôleur 24 transistors; boîte 180 intégrale flottante; amortisseur 43 mm à ressort externe; pneus ceinturés acier à surface plate et couple élevé 400-12 avant et 450-12 arrière; triple frein à une pédale; porte acier et plancher acier; trois portes de même hauteur",
+      "Moteur HongrunDa 1000 W; contrôleur 18 transistors; boîte intégrée 160; amortisseur 37 mm à ressort externe; pneus 375-12 avant et 400-12 arrière; triple frein à une pédale; benne renforcée avec porte acier et plancher acier"
+    ],
+    note: { "": "", "可加简易棚": "Auvent simple en option", "简易棚加300": "Auvent simple : +300", "450锰钢门芯加150    500锰钢门芯加180": "Porte en acier au manganèse 450 : +150; porte en acier au manganèse 500 : +180" }
+  }
+};
+const OFFER_I18N = {};
+if (typeof BIKES_OFFER !== 'undefined') {
+  Object.keys(OFFER_L10N).forEach(lang => {
+    OFFER_I18N[lang] = {};
+    BIKES_OFFER.forEach(p => {
+      const key = OFFER_CFG_KEY[p.model];
+      const cfgList = OFFER_L10N[lang].cfg;
+      const noteMap = OFFER_L10N[lang].note || {};
+      OFFER_I18N[lang][p.model] = {
+        config: (key !== undefined && cfgList[key]) ? cfgList[key] : p.config,
+        note: Object.prototype.hasOwnProperty.call(noteMap, p.note) ? noteMap[p.note] : p.note
+      };
+    });
+  });
+}
+
 // ---------- 中文规格翻译字典 (zh 界面专用) ----------
 const SPEC_ZH = {
   "1200W / 1500W": "1200W / 1500W",

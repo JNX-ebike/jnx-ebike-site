@@ -134,8 +134,18 @@ function escapeHtml(s) {
 
 function specRows(p, kind) {
   if (kind === 'offer') {
-    const rows = [['spec.config', p.config]];
-    if (p.note) rows.push(['spec.remark', p.note]);
+    let config = p.config;
+    let note = p.note;
+    if (typeof currentLang !== 'undefined' && currentLang !== 'zh' &&
+        typeof OFFER_I18N !== 'undefined' && OFFER_I18N[currentLang]) {
+      const tr = OFFER_I18N[currentLang][p.model];
+      if (tr) {
+        config = tr.config || config;
+        note = (tr.note !== undefined) ? tr.note : note;
+      }
+    }
+    const rows = [['spec.config', config]];
+    if (note) rows.push(['spec.remark', note]);
     return rows;
   }
   if (kind === 'special') {
