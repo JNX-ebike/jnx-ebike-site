@@ -108,6 +108,34 @@ const BIKES_SPECIAL = [
   { model:"JNX Special 13", battery:"72V/32Ah", motor:"Xinwei 12-inch 2000W", brake:"Linked 220 disc + rear 6-piston", tire:"Front 100/80-12 · rear 110/70-12", size:"1940×740×1170-1390mm", extra:"Navigation dashboard, APP control, USB fast charge, 12W audio, cruise", img:"images/products/special_13.jpg" }
 ];
 
+// ---------- 2026 特惠三轮车 (来源: 2026特惠三轮车.xlsx，价格列为空，故不上线价格) ----------
+const BIKES_OFFER = [
+  { model:"吉利110一代", config:"巨嵩500W永磁电机 分体130 15管控制器 31内簧减震700 前300-12圆，后300-12圆 东岳钢丝轮胎 一脚三刹", note:"", img:"images/products/offer_01.jpg" },
+  { model:"吉利110", config:"鸿润达500W电机 分体130变档 12管控制器 31内簧减震700 前300-12圆，后300-12圆轮胎 一脚三刹", note:"", img:"images/products/offer_02.jpg" },
+  { model:"吉祥110", config:"鸿润达500W电机 分体130变档 12管控制器 31内簧减震700 前300-12圆，后300-12圆轮胎 一脚三刹", note:"", img:"images/products/offer_03.jpg" },
+  { model:"爬坡王130", config:"鸿润达650W 15管控制器 分体变档130 31内簧减震 前300-12圆 后350-12圆轮胎 一脚三刹 钢板门芯钢板底", note:"可加简易棚", img:"images/products/offer_04.jpg" },
+  { model:"爬坡王150", config:"鸿润达800W 18管控制器 一体变档160 37外簧减震 前375-12圆 后400-12圆轮胎 一脚三刹 钢板门芯钢板底", note:"可加简易棚", img:"images/products/offer_05.jpg" },
+  { model:"爬坡王160", config:"800W电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 一脚三刹 钢板门芯钢板底", note:"可加简易棚", img:"images/products/offer_06.jpg" },
+  { model:"幻神130", config:"鸿润达650W35H 15管控制器 分体变档130 31内簧减震 前300-12圆 后350-12圆轮胎 一脚三刹 0.7吉祥门芯0.8钢板底", note:"简易棚加300", img:"images/products/offer_07.jpg" },
+  { model:"幻神150", config:"鸿润达800W40H 18管控制器 一体变档160 37外簧减震 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.7吉祥门芯0.8钢板底", note:"可加简易棚", img:"images/products/offer_08.jpg" },
+  { model:"幻神160", config:"鸿润达800W40H电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.7吉祥门芯0.8钢板底", note:"可加简易棚", img:"images/products/offer_09.jpg" },
+  { model:"幻影130", config:"鸿润达650W35H 15管控制器 分体变档130 31内簧减震 前300-12圆 后350-12圆轮胎 一脚三刹 0.8平面门芯0.8钢板底", note:"可加简易棚", img:"images/products/offer_10.jpg" },
+  { model:"幻影150", config:"鸿润达800W40H 18管控制器 一体变档160 37外簧减震 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.8平面门芯0.8钢板底", note:"可加简易棚", img:"images/products/offer_11.jpg" },
+  { model:"幻影160", config:"鸿润达800W40H电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.8平面门芯0.8钢板底", note:"可加简易棚", img:"images/products/offer_12.jpg" },
+  { model:"利剑150", config:"鸿润达800W40H电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.8平面门芯0.8钢板底", note:"可加简易棚", img:"images/products/offer_13.jpg" },
+  { model:"威龙150", config:"鸿润达1000W电机 18管控制器 一体变档160 37外簧减震 前375-12 后400-12 一脚三刹 钢板门芯钢板底工程斗 大手摇玻璃", note:"", img:"images/products/offer_14.jpg" },
+  { model:"威龙160", config:"鸿润达1000W电机 18管控制器 一体变档160 37外簧减震 前375-12 后400-12 一脚三刹 钢板门芯钢板底工程斗 大手摇玻璃", note:"", img:"images/products/offer_15.jpg" },
+  { model:"战舰150", config:"鸿润达800W电机 18管控制器 一体变档160 37外簧减震 扭力前375-12 后400-12 一脚三刹", note:"", img:"images/products/offer_16.jpg" },
+  { model:"战舰160", config:"鸿润达800W电机 18管控制器 一体变档160 37外簧减震 扭力前375-12 后400-12 一脚三刹", note:"", img:"images/products/offer_17.jpg" },
+  { model:"战马160", config:"鸿润达1000W50H 双18管控制器 一体变档160全悬浮18齿 37外簧减震 前375-12 后400-12平轮胎 四道梁 一脚三刹", note:"", img:"images/products/offer_18.jpg" },
+  { model:"战神二代160", config:"鸿润达1000W50H电机 巨嵩18管控制器 一体变档160全悬浮 37外簧减震 扭力前375-12 后400-12钢丝胎 一脚三刹 420钢板门芯钢板底 一体冲压车架", note:"", img:"images/products/offer_19.jpg" },
+  { model:"战狼160自卸", config:"鸿润达1000W电机 巨嵩18管控制器 一体变档160全悬浮 37外簧减震 扭力前375-12 后400-12钢丝胎 一脚三刹 420钢板门芯钢板底", note:"450锰钢门芯加150    500锰钢门芯加180", img:"images/products/offer_20.jpg" },
+  { model:"霸王龙160自卸", config:"鸿润达1000W50H电机 巨嵩双18管控制器 一体变档160全悬浮 37外簧减震 扭力前375-12 后400-12钢丝胎 一脚三刹 500锰钢门芯钢板底", note:"", img:"images/products/offer_21.jpg" },
+  { model:"霸道180", config:"鸿润达1500W电机，24管控制器 一体变档180全悬浮 43外簧减震 扭力前400-12平顶钢丝 后450-12平顶钢丝 一脚三刹 钢板门芯钢板底三门同高", note:"", img:"images/products/offer_22.jpg" },
+  { model:"威龙180", config:"鸿润达1500W电机，24管控制器 一体变档180全悬浮 43外簧减震 扭力前400-12平顶钢丝后450-12平顶钢丝 一脚三刹 钢板门芯钢板底三门同高", note:"", img:"images/products/offer_23.jpg" },
+  { model:"威卡160", config:"鸿润达1000W电机 18管控制器 一体变档160 37外簧减震 前375-12 后400-12 一脚三刹 钢板门芯钢板底工程斗", note:"", img:"images/products/offer_24.jpg" }
+];
+
 // ---------- 中文规格翻译字典 (zh 界面专用) ----------
 const SPEC_ZH = {
   "1200W / 1500W": "1200W / 1500W",

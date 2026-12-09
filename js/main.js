@@ -133,6 +133,11 @@ function escapeHtml(s) {
 }
 
 function specRows(p, kind) {
+  if (kind === 'offer') {
+    const rows = [['spec.config', p.config]];
+    if (p.note) rows.push(['spec.remark', p.note]);
+    return rows;
+  }
   if (kind === 'special') {
     return [['spec.battery',p.battery],['spec.motor',p.motor],['spec.brake',p.brake],['spec.tire',p.tire],['spec.size',p.size]];
   }
@@ -143,7 +148,7 @@ function specRows(p, kind) {
 }
 
 function registerDetail(p, kind, img, seriesKey) {
-  const id = kind + '-' + String(p.model).replace(/[^A-Za-z0-9_-]/g, '');
+  const id = kind + '-' + encodeURIComponent(String(p.model));
   DETAIL_DATA[id] = { model: p.model, specs: specRows(p, kind), img: img, seriesKey: seriesKey };
   return id;
 }
@@ -249,6 +254,17 @@ function productCardSpecial(p, idx) {
   </article>`;
 }
 
+function productCardOffer(p, idx) {
+  const id = registerDetail(p, 'offer', p.img, 'prod.seriesOffer');
+  return `<article class="product-card" data-type="offer">
+    <div class="product-media">${pic(p.img, p.model, 720, 480, 'prod-img')}</div>
+    <div class="product-body">
+      <h3>${escapeHtml(p.model)}</h3>
+      ${detailBtn(id)}
+    </div>
+  </article>`;
+}
+
 function renderProducts() {
   const featured = document.getElementById('featured-grid');
   if (featured) {
@@ -273,6 +289,8 @@ function renderProducts() {
     // 三轮车按 type 分组，保留原数组下标以对应正确的产品图片
     BIKES_3W.forEach((p,i)=>{ if (p.type === 'cargo')     html += productCard3W(p, i, 9); });
     BIKES_3W.forEach((p,i)=>{ if (p.type === 'passenger') html += productCard3W(p, i, 9); });
+    // 2026 特惠三轮车（来源：2026特惠三轮车.xlsx）
+    if (typeof BIKES_OFFER !== 'undefined') BIKES_OFFER.forEach((p,i)=> html += productCardOffer(p, i));
     allGrid.innerHTML = html;
     allGrid.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.getAttribute('data-i18n')));
     applyFilterState();
