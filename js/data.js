@@ -4,17 +4,6 @@
    三轮车: 来源 珏能行三轮电动车产品册.pptx
    ============================================================ */
 
-// ---------- 工厂拆装视频：播放器配置 ----------
-// youtubeId 填入 11 位 YouTube 视频 ID 后，首页视频板块自动切换为嵌入式播放器；
-// 留空则继续播放网站自带的 mp4（当前状态）。
-// 例：youtubeId: "dQw4w9WgXcQ"
-window.FACTORY_VIDEO = {
-  youtubeId: "",
-  localSrc: "https://cdn.jsdelivr.net/gh/JNX-ebike/jnx-ebike-site@main/videos/assembly-teardown.mp4",
-  localFallback: "videos/assembly-teardown.mp4",
-  poster: "images/video-poster.jpg"
-};
-
 // ---------- 公司信息 (来自营业执照，真实) ----------
 const COMPANY = {
   nameZh: "南京珏能行新能源科技有限公司",

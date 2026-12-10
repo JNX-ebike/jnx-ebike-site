@@ -434,27 +434,6 @@ function initInteractions() {
   }
 }
 
-// Factory video — OPTIONAL Plyr enhancement only.
-// The play click is bound inline in index.html so it works immediately, even if
-// this script or Plyr is still loading. If Plyr failed to load, native <video>
-// controls still work. Never re-bind the click here.
-function initFactoryVideo() {
-  const video = document.getElementById('factoryVideo');
-  if (!video || typeof Plyr !== 'function') return;
-  const cfg = window.FACTORY_VIDEO || {};
-  if (String(cfg.youtubeId || '').trim()) return; // YouTube mode uses iframe, no Plyr
-  if (video.dataset.plyrReady) return;
-  video.dataset.plyrReady = '1';
-  new Plyr(video, {
-    controls: ['play', 'progress', 'current-time', 'mute', 'volume', 'speed', 'fullscreen'],
-    tooltips: { controls: true, seek: true },
-    clickToPlay: true,
-    hideControls: true
-  });
-  const play = document.getElementById('videoPlay');
-  if (play) video.addEventListener('playing', () => play.classList.add('is-hidden'));
-}
-
 function initGallery() {
   const items = Array.from(document.querySelectorAll('.gallery-item'));
   if (!items.length || document.getElementById('jnx-lightbox')) return;
@@ -495,7 +474,6 @@ document.addEventListener('DOMContentLoaded', () => {
   injectDetailModal();
   applyI18n();       // i18n.js 也监听了，这里重复调用确保动态内容被翻译
   initInteractions();
-  initFactoryVideo();
   initGallery();
 });
 

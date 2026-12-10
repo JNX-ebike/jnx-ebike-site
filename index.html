@@ -26,7 +26,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/style.css?rv=20261210b">
+  <link rel="stylesheet" href="css/style.css?rv=20261210c">
   <link rel="stylesheet" href="vendor/plyr/plyr.css">
   <script type="application/ld+json">
   {
@@ -165,91 +165,7 @@
       </div>
     </section>
 
-    <!-- ===== FACTORY VIDEO / TEARDOWN DEMO ===== -->
-    <section class="section-alt video-section" id="factory-video">
-      <div class="container">
-        <div class="split video-split">
-          <div class="video-visual">
-            <video id="factoryVideo" controls playsinline preload="none" poster="images/video-poster.jpg" aria-label="General manager disassembling and assembling an electric bike"></video>
-            <div class="video-embed" id="videoEmbed" aria-hidden="true"></div>
-            <div class="video-play" id="videoPlay" role="button" tabindex="0" aria-label="Play factory teardown video">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-              <span data-i18n="video.play">Watch the teardown</span>
-            </div>
-          </div>
-          <div class="split-content">
-            <span class="eyebrow" data-i18n="video.eyebrow">Factory Demo</span>
-            <h2 data-i18n="video.title">See How an E-Bike Is Built, Part by Part</h2>
-            <p data-i18n="video.desc">Our general manager takes a retail bike apart and rebuilds it from scratch — a real, unedited look at every step of assembly.</p>
-            <ul class="check-list">
-              <li><span id="vi1"></span><span><b data-i18n="video.p1">Real factory footage</b><br><small style="color:var(--muted)" data-i18n="video.p1s">No studio production</small></span></li>
-              <li><span id="vi2"></span><span><b data-i18n="video.p2">Full teardown &amp; rebuild</b><br><small style="color:var(--muted)" data-i18n="video.p2s">12 minutes, step by step</small></span></li>
-              <li><span id="vi3"></span><span><b data-i18n="video.p3">Assembly details explained</b><br><small style="color:var(--muted)" data-i18n="video.p3s">Wiring, brakes, controller</small></span></li>
-            </ul>
-            <a href="contact.html" class="btn btn-dark" style="margin-top:12px" data-i18n="video.cta">Ask About This Model</a>
-          </div>
-        </div>
-      </div>
-      <script>
-      // Bind play immediately (inline, no waiting for external scripts / DOMContentLoaded)
-      (function () {
-        var video = document.getElementById('factoryVideo');
-        var play = document.getElementById('videoPlay');
-        var embed = document.getElementById('videoEmbed');
-        if (!play) return;
-        function start() {
-          // Read config at click time (data.js loads later in the page)
-          var cfg = window.FACTORY_VIDEO || {};
-          var yt = String(cfg.youtubeId || '').trim();
-          if (yt && embed) {
-            if (!embed.querySelector('iframe')) {
-              var f = document.createElement('iframe');
-              f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-              f.title = 'Factory teardown video';
-              f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-              f.setAttribute('allowfullscreen', '');
-              f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-              embed.appendChild(f);
-              embed.classList.add('is-active');
-              embed.setAttribute('aria-hidden', 'false');
-            }
-            if (video) video.style.display = 'none';
-          } else if (video) {
-            if (!video.src) {
-              video.src = cfg.localSrc || 'videos/assembly-teardown.mp4';
-              if (cfg.localFallback) {
-                video.addEventListener('error', function onErr() {
-                  video.removeEventListener('error', onErr);
-                  var fallback = new URL(cfg.localFallback, location.href).href;
-                  if (video.src !== fallback) {
-                    video.src = fallback;
-                    video.load();
-                    var p2 = video.play();
-                    if (p2 && typeof p2.catch === 'function') p2.catch(function () {});
-                  }
-                });
-              }
-            }
-            var p = video.play();
-            if (p && typeof p.catch === 'function') p.catch(function () {});
-          }
-          play.classList.add('is-hidden');
-        }
-        play.addEventListener('click', start);
-        play.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
-        });
-        if (video) {
-          video.addEventListener('pause', function () {
-            if (video.currentTime > 0 && !video.ended) play.classList.remove('is-hidden');
-          });
-          video.addEventListener('ended', function () { play.classList.remove('is-hidden'); });
-        }
-      })();
-      </script>
-    </section>
-
-    <!-- ===== SUCCESS STORY / PAKISTAN ===== -->
+<!-- ===== SUCCESS STORY / PAKISTAN ===== -->
     <section class="section-alt">
       <div class="container">
         <div class="split">
@@ -345,10 +261,10 @@
   </footer>
 </div>
 
-  <script src="js/data.js?rv=20261210b"></script>
-  <script src="js/i18n.js?rv=20261210b"></script>
+  <script src="js/data.js?rv=20261210c"></script>
+  <script src="js/i18n.js?rv=20261210c"></script>
   <script src="vendor/plyr/plyr.min.js"></script>
-  <script src="js/main.js?rv=20261210b"></script>
+  <script src="js/main.js?rv=20261210c"></script>
   <script>
     // 填充图标
     document.addEventListener('DOMContentLoaded', function(){
