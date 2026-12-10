@@ -11,6 +11,7 @@ const LANGS = [
   { code: "fr", label: "Français", flag: "🇫🇷", dir: "ltr" }
 ];
 
+const I18N_RV = '20261211f';
 const I18N = {};
 
 function initialLang() {
@@ -36,7 +37,7 @@ function loadLang(code, done) {
     return;
   }
   const script = document.createElement('script');
-  script.src = 'js/i18n-' + code + '.js?rv=20261210a';
+  script.src = 'js/i18n-' + code + '.js?rv=' + I18N_RV;
   script.dataset.langFile = code;
   script.onload = () => {
     I18N[code] = window.__JNX_LANG;
