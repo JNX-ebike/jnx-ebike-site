@@ -700,7 +700,9 @@ body.jnx-modal-open { overflow: hidden; }
 /* ---------- Category detail pages ---------- */
 .cat-prose p { margin-bottom: 14px; color: var(--text-mid); line-height: 1.8; font-size: 15px; }
 .cat-prose h2 { font-size: 22px; color: var(--primary); margin: 30px 0 12px; }
-.cat-prose ul { margin: 0 0 18px 20px; color: var(--text-mid); line-height: 1.85; font-size: 14.5px; }
+.cat-prose ul { margin: 0 0 18px 0; padding-left: 22px; list-style: disc; color: var(--text-mid); line-height: 1.85; font-size: 14.5px; }
+.cat-prose li { margin-bottom: 6px; }
+.cat-prose li::marker { color: var(--accent); }
 .cat-prose strong { color: var(--text); font-weight: 600; }
 .cat-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; }
 .cat-fact { background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
