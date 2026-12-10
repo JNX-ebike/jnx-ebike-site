@@ -36,7 +36,7 @@ function loadLang(code, done) {
     return;
   }
   const script = document.createElement('script');
-  script.src = 'js/i18n-' + code + '.js?rv=20261209f';
+  script.src = 'js/i18n-' + code + '.js?rv=20261210a';
   script.dataset.langFile = code;
   script.onload = () => {
     I18N[code] = window.__JNX_LANG;

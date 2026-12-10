@@ -141,10 +141,10 @@ window.__JNX_LANG = {
   "ct.info": "Contact Information",
   "ct.addr": "Company Address",
   "ct.email": "Email",
-  "ct.phone": "WeChat / Phone",
+  "ct.phone": "Phone / WhatsApp",
   "ct.hours": "Business Hours",
   "ct.hoursv": "Mon - Sat 09:00 - 18:00 (GMT+8)",
-  "ct.phonev": "WeChat / China mobile: +86 15951022288. You can also reach us via the email or inquiry form below.",
+  "ct.phonev": "WhatsApp / Hong Kong, China: +852 59642358 · WeChat: +86 15951022288. You can also reach us via the email or inquiry form below.",
   "ct.formt": "Send an Inquiry",
   "ct.formp": "Fill in the details below and we'll get back to you soon.",
   "ct.name": "Your Name",
@@ -181,5 +181,9 @@ window.__JNX_LANG = {
   "a11y.skip": "Skip to main content",
   "404.title": "Page not found",
   "404.desc": "This page doesn't exist or has moved. Head back home or contact us for help.",
-  "404.btn": "Back to home"
+  "404.btn": "Back to home",
+  "gal.eyebrow": "Inside Our Factory",
+  "gal.title": "See How We Build",
+  "gal.sub": "Real photos from our workshop — assembly lines, finished tricycles and component storage.",
+  "gal.hint": "Click any photo to enlarge"
 };

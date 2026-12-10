@@ -141,10 +141,10 @@ window.__JNX_LANG = {
   "ct.info": "Informations de contact",
   "ct.addr": "Adresse de l'entreprise",
   "ct.email": "E-mail",
-  "ct.phone": "WeChat / Téléphone",
+  "ct.phone": "Téléphone / WhatsApp",
   "ct.hours": "Horaires",
   "ct.hoursv": "Lun - Sam 09:00 - 18:00 (GMT+8)",
-  "ct.phonev": "WeChat / Mobile Chine : +86 15951022288. Vous pouvez aussi nous écrire par e-mail ou via le formulaire.",
+  "ct.phonev": "WhatsApp / Hong Kong, Chine : +852 59642358 · WeChat : +86 15951022288. Vous pouvez aussi nous écrire par e-mail ou via le formulaire.",
   "ct.formt": "Envoyer une demande",
   "ct.formp": "Remplissez le formulaire ci-dessous et nous vous contacterons rapidement.",
   "ct.name": "Votre nom",
@@ -181,5 +181,9 @@ window.__JNX_LANG = {
   "a11y.skip": "Aller au contenu principal",
   "404.title": "Page introuvable",
   "404.desc": "Cette page n'existe pas ou a été déplacée. Revenez à l'accueil ou contactez-nous.",
-  "404.btn": "Retour à l'accueil"
+  "404.btn": "Retour à l'accueil",
+  "gal.eyebrow": "Dans notre usine",
+  "gal.title": "Découvrez notre fabrication",
+  "gal.sub": "Photos réelles de notre atelier — lignes d'assemblage, tricycles finis et stock de pièces.",
+  "gal.hint": "Cliquez sur une photo pour l'agrandir"
 };

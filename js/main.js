@@ -95,7 +95,7 @@ function injectLayout() {
           <h4 data-i18n="footer.contact"></h4>
           <ul>
             <li>${ICONS.map}<span>${COMPANY.addressEn}</span></li>
-            <li>${ICONS.phone}<span>WeChat / Phone: <a href="tel:+8615951022288">${COMPANY.phone}</a> · <a href="${COMPANY.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></span></li>
+            <li>${ICONS.phone}<span>WhatsApp: <a href="tel:+85259642358">${COMPANY.phone}</a> · <a href="${COMPANY.whatsapp}" target="_blank" rel="noopener">Chat</a><br>WeChat: <a href="tel:+8615951022288">${COMPANY.wechat}</a></span></li>
             <li>${ICONS.mail}<span>Nanjing Juenengxing New Energy Technology Co., Ltd.</span></li>
           </ul>
         </div>
@@ -455,12 +455,48 @@ function initFactoryVideo() {
   if (play) video.addEventListener('playing', () => play.classList.add('is-hidden'));
 }
 
+function initGallery() {
+  const items = Array.from(document.querySelectorAll('.gallery-item'));
+  if (!items.length || document.getElementById('jnx-lightbox')) return;
+  const lb = document.createElement('div');
+  lb.className = 'jnx-lightbox';
+  lb.id = 'jnx-lightbox';
+  lb.innerHTML = '<button class="lb-close" aria-label="Close">&times;</button>' +
+    '<button class="lb-nav lb-prev" aria-label="Previous">&#8249;</button>' +
+    '<img alt=""><button class="lb-nav lb-next" aria-label="Next">&#8250;</button>' +
+    '<div class="lb-cap"></div>';
+  document.body.appendChild(lb);
+  const img = lb.querySelector('img');
+  const cap = lb.querySelector('.lb-cap');
+  let cur = 0;
+  function show(i) {
+    cur = (i + items.length) % items.length;
+    const a = items[cur];
+    img.src = a.getAttribute('href');
+    img.alt = a.querySelector('img')?.alt || '';
+    cap.textContent = a.getAttribute('data-caption') || '';
+  }
+  function close() { lb.classList.remove('open'); img.src = ''; }
+  items.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); show(i); lb.classList.add('open'); }));
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   injectLayout();
   injectDetailModal();
   applyI18n();       // i18n.js 也监听了，这里重复调用确保动态内容被翻译
   initInteractions();
   initFactoryVideo();
+  initGallery();
 });
 
 // 语言切换后重绘产品能力由 i18n.js 中的 applyI18n 调用 renderProducts 完成
