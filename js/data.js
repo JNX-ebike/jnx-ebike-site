@@ -113,16 +113,16 @@ const BIKES_OFFER = [
   { model:"吉利110一代", config:"巨嵩500W永磁电机 分体130 15管控制器 31内簧减震700 前300-12圆，后300-12圆 东岳钢丝轮胎 一脚三刹", note:"", img:"images/products/offer_01.jpg" },
   { model:"吉利110", config:"鸿润达500W电机 分体130变档 12管控制器 31内簧减震700 前300-12圆，后300-12圆轮胎 一脚三刹", note:"", img:"images/products/offer_02.jpg" },
   { model:"吉祥110", config:"鸿润达500W电机 分体130变档 12管控制器 31内簧减震700 前300-12圆，后300-12圆轮胎 一脚三刹", note:"", img:"images/products/offer_03.jpg" },
-  { model:"爬坡王130", config:"鸿润达650W 15管控制器 分体变档130 31内簧减震 前300-12圆 后350-12圆轮胎 一脚三刹 钢板门芯钢板底", note:"可加简易棚", img:"images/products/offer_04.jpg" },
-  { model:"爬坡王150", config:"鸿润达800W 18管控制器 一体变档160 37外簧减震 前375-12圆 后400-12圆轮胎 一脚三刹 钢板门芯钢板底", note:"可加简易棚", img:"images/products/offer_05.jpg" },
-  { model:"爬坡王160", config:"800W电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 一脚三刹 钢板门芯钢板底", note:"可加简易棚", img:"images/products/offer_06.jpg" },
-  { model:"幻神130", config:"鸿润达650W35H 15管控制器 分体变档130 31内簧减震 前300-12圆 后350-12圆轮胎 一脚三刹 0.7吉祥门芯0.8钢板底", note:"简易棚加300", img:"images/products/offer_07.jpg" },
-  { model:"幻神150", config:"鸿润达800W40H 18管控制器 一体变档160 37外簧减震 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.7吉祥门芯0.8钢板底", note:"可加简易棚", img:"images/products/offer_08.jpg" },
-  { model:"幻神160", config:"鸿润达800W40H电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.7吉祥门芯0.8钢板底", note:"可加简易棚", img:"images/products/offer_09.jpg" },
-  { model:"幻影130", config:"鸿润达650W35H 15管控制器 分体变档130 31内簧减震 前300-12圆 后350-12圆轮胎 一脚三刹 0.8平面门芯0.8钢板底", note:"可加简易棚", img:"images/products/offer_10.jpg" },
-  { model:"幻影150", config:"鸿润达800W40H 18管控制器 一体变档160 37外簧减震 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.8平面门芯0.8钢板底", note:"可加简易棚", img:"images/products/offer_11.jpg" },
-  { model:"幻影160", config:"鸿润达800W40H电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.8平面门芯0.8钢板底", note:"可加简易棚", img:"images/products/offer_12.jpg" },
-  { model:"利剑150", config:"鸿润达800W40H电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.8平面门芯0.8钢板底", note:"可加简易棚", img:"images/products/offer_13.jpg" },
+  { model:"爬坡王130", config:"鸿润达650W 15管控制器 分体变档130 31内簧减震 前300-12圆 后350-12圆轮胎 一脚三刹 钢板门芯钢板底", note:"可加装简易棚", img:"images/products/offer_04.jpg" },
+  { model:"爬坡王150", config:"鸿润达800W 18管控制器 一体变档160 37外簧减震 前375-12圆 后400-12圆轮胎 一脚三刹 钢板门芯钢板底", note:"可加装简易棚", img:"images/products/offer_05.jpg" },
+  { model:"爬坡王160", config:"800W电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 一脚三刹 钢板门芯钢板底", note:"可加装简易棚", img:"images/products/offer_06.jpg" },
+  { model:"幻神130", config:"鸿润达650W35H 15管控制器 分体变档130 31内簧减震 前300-12圆 后350-12圆轮胎 一脚三刹 0.7吉祥门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_07.jpg" },
+  { model:"幻神150", config:"鸿润达800W40H 18管控制器 一体变档160 37外簧减震 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.7吉祥门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_08.jpg" },
+  { model:"幻神160", config:"鸿润达800W40H电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.7吉祥门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_09.jpg" },
+  { model:"幻影130", config:"鸿润达650W35H 15管控制器 分体变档130 31内簧减震 前300-12圆 后350-12圆轮胎 一脚三刹 0.8平面门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_10.jpg" },
+  { model:"幻影150", config:"鸿润达800W40H 18管控制器 一体变档160 37外簧减震 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.8平面门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_11.jpg" },
+  { model:"幻影160", config:"鸿润达800W40H电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.8平面门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_12.jpg" },
+  { model:"利剑150", config:"鸿润达800W40H电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.8平面门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_13.jpg" },
   { model:"威龙150", config:"鸿润达1000W电机 18管控制器 一体变档160 37外簧减震 前375-12 后400-12 一脚三刹 钢板门芯钢板底工程斗 大手摇玻璃", note:"", img:"images/products/offer_14.jpg" },
   { model:"威龙160", config:"鸿润达1000W电机 18管控制器 一体变档160 37外簧减震 前375-12 后400-12 一脚三刹 钢板门芯钢板底工程斗 大手摇玻璃", note:"", img:"images/products/offer_15.jpg" },
   { model:"战舰150", config:"鸿润达800W电机 18管控制器 一体变档160 37外簧减震 扭力前375-12 后400-12 一脚三刹", note:"", img:"images/products/offer_16.jpg" },
@@ -168,7 +168,7 @@ const OFFER_L10N = {
       "HongrunDa 1500W motor; 24-tube controller; integrated 180 full-floating gearbox; 43mm external-spring shock absorber; high-torque front 400-12 and rear 450-12 flat-top steel-belted tyres; single-pedal triple brake; steel door core and steel floor; three doors of equal height",
       "HongrunDa 1000W motor; 18-tube controller; integrated 160 gearbox; 37mm external-spring shock absorber; front 375-12 and rear 400-12; single-pedal triple brake; heavy-duty cargo bed with steel door core and steel floor"
     ],
-    note: { "": "", "可加简易棚": "Optional simple canopy available", "简易棚加300": "Simple canopy: +300", "450锰钢门芯加150    500锰钢门芯加180": "450 manganese-steel door core: +150; 500 manganese-steel door core: +180" }
+    note: { "": "", "可加装简易棚": "Optional simple canopy available", "450锰钢门芯加150    500锰钢门芯加180": "450 manganese-steel door core: +150; 500 manganese-steel door core: +180" }
   },
   ru: {
     cfg: [
@@ -193,7 +193,7 @@ const OFFER_L10N = {
       "Двигатель HongrunDa 1500 Вт; 24-транзисторный контроллер; интегрированная полностью разгруженная коробка 180; амортизатор 43 мм с внешней пружиной; шины с плоским протектором и металлическим кордом 400-12 спереди и 450-12 сзади, повышенный крутящий момент; тройной тормоз с одной педалью; стальная дверная панель и стальной пол; три двери одинаковой высоты",
       "Двигатель HongrunDa 1000 Вт; 18-транзисторный контроллер; интегрированная коробка 160; амортизатор 37 мм с внешней пружиной; шины 375-12 спереди и 400-12 сзади; тройной тормоз с одной педалью; усиленный грузовой кузов со стальной дверной панелью и стальным полом"
     ],
-    note: { "": "", "可加简易棚": "Возможна установка простого тента", "简易棚加300": "Простой тент: доплата 300", "450锰钢门芯加150    500锰钢门芯加180": "Дверная панель из марганцовистой стали 450: доплата 150; 500: доплата 180" }
+    note: { "": "", "可加装简易棚": "Возможна установка простого тента", "450锰钢门芯加150    500锰钢门芯加180": "Дверная панель из марганцовистой стали 450: доплата 150; 500: доплата 180" }
   },
   ar: {
     cfg: [
@@ -218,7 +218,7 @@ const OFFER_L10N = {
       "محرك HongrunDa 1500 واط؛ وحدة تحكم 24 ترانزستور؛ علبة تروس 180 بتعليق كامل؛ مساعد صدمات 43 مم بنوابض خارجية؛ إطارات بسلك فولاذي وسطح مسطح وعزم دوران مرتفع 400-12 أمامية و450-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ باب فولاذي وأرضية فولاذية؛ ثلاثة أبواب بنفس الارتفاع",
       "محرك HongrunDa 1000 واط؛ وحدة تحكم 18 ترانزستور؛ علبة تروس مدمجة 160؛ مساعد صدمات 37 مم بنوابض خارجية؛ إطارات 375-12 أمامية و400-12 خلفية؛ فرامل ثلاثية بدواسة واحدة؛ صندوق شحن معزز بباب فولاذي وأرضية فولاذية"
     ],
-    note: { "": "", "可加简易棚": "يتوفر مظلة بسيطة اختيارية", "简易棚加300": "مظلة بسيطة: +300", "450锰钢门芯加150    500锰钢门芯加180": "باب فولاذ المنغنيز 450: +150؛ باب فولاذ المنغنيز 500: +180" }
+    note: { "": "", "可加装简易棚": "يتوفر مظلة بسيطة اختيارية", "450锰钢门芯加150    500锰钢门芯加180": "باب فولاذ المنغنيز 450: +150؛ باب فولاذ المنغنيز 500: +180" }
   },
   fr: {
     cfg: [
@@ -243,7 +243,7 @@ const OFFER_L10N = {
       "Moteur HongrunDa 1500 W; contrôleur 24 transistors; boîte 180 intégrale flottante; amortisseur 43 mm à ressort externe; pneus ceinturés acier à surface plate et couple élevé 400-12 avant et 450-12 arrière; triple frein à une pédale; porte acier et plancher acier; trois portes de même hauteur",
       "Moteur HongrunDa 1000 W; contrôleur 18 transistors; boîte intégrée 160; amortisseur 37 mm à ressort externe; pneus 375-12 avant et 400-12 arrière; triple frein à une pédale; benne renforcée avec porte acier et plancher acier"
     ],
-    note: { "": "", "可加简易棚": "Auvent simple en option", "简易棚加300": "Auvent simple : +300", "450锰钢门芯加150    500锰钢门芯加180": "Porte en acier au manganèse 450 : +150; porte en acier au manganèse 500 : +180" }
+    note: { "": "", "可加装简易棚": "Auvent simple en option", "450锰钢门芯加150    500锰钢门芯加180": "Porte en acier au manganèse 450 : +150; porte en acier au manganèse 500 : +180" }
   }
 };
 const OFFER_I18N = {};
