@@ -64,6 +64,8 @@ function applyI18n() {
   document.querySelectorAll('[data-i18n-title]').forEach(el => {
     el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
   });
+  applyOfferDirectoryNames(currentLang);
+  if (typeof applyCatI18n === 'function') applyCatI18n(currentLang);
 
   const cur = LANGS.find(l => l.code === currentLang);
   const btnCode = document.getElementById('lang-code');
@@ -100,3 +102,13 @@ function setLang(code) {
 }
 
 document.addEventListener('DOMContentLoaded', () => loadLang(currentLang, applyI18n));
+
+// 静态型号目录（产品页 #model-directory）里的中文型号跟随语言切换
+function applyOfferDirectoryNames(lang) {
+  if (typeof OFFER_NAME_LATIN === 'undefined') return;
+  document.querySelectorAll('#model-directory .md-list b').forEach(el => {
+    if (!el.dataset.cn) el.dataset.cn = el.textContent.trim();
+    const cn = el.dataset.cn;
+    el.textContent = (lang === 'zh') ? cn : (OFFER_NAME_LATIN[cn] || cn);
+  });
+}

@@ -203,7 +203,7 @@ function renderDetailModal(id) {
   activeDetailId = id;
   modal.querySelector('#jnx-detail-media').innerHTML = pic(d.img, d.model, 720, 480, 'prod-img');
   modal.querySelector('#jnx-detail-series').textContent = t(d.seriesKey);
-  modal.querySelector('#jnx-detail-title').textContent = d.model;
+  modal.querySelector('#jnx-detail-title').textContent = offerName(d.model, currentLang);
   modal.querySelector('#jnx-detail-specs').innerHTML = d.specs.map(([k, v]) =>
     '<div class="spec-item"><span><b>' + escapeHtml(t(k)) + '</b>: ' + escapeHtml(specVal(v)) + '</span></div>').join('');
   modal.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.getAttribute('data-i18n')));
@@ -269,7 +269,7 @@ function productCardOffer(p, idx) {
   return `<article class="product-card" data-type="offer">
     <div class="product-media">${pic(p.img, p.model, 720, 480, 'prod-img')}</div>
     <div class="product-body">
-      <h3>${escapeHtml(p.model)}</h3>
+      <h3>${escapeHtml(offerName(p.model, currentLang))}</h3>
       ${detailBtn(id)}
     </div>
   </article>`;

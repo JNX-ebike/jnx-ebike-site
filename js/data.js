@@ -357,3 +357,20 @@ const SPEC_ZH = {
   "Wide Tubeless": "加宽真空胎",
   "Xinwei 12-inch 2000W": "新伟 12 寸 2000W",
 };
+
+// ---------- 特惠三轮车中文型号 → 拉丁型号（非中文界面显示） ----------
+const OFFER_NAME_LATIN = {
+  "吉利110一代":"Jili 110 Gen 1", "吉利110":"Jili 110", "吉祥110":"Jixiang 110",
+  "爬坡王130":"Hill King 130", "爬坡王150":"Hill King 150", "爬坡王160":"Hill King 160",
+  "幻神130":"Phantom 130", "幻神150":"Phantom 150", "幻神160":"Phantom 160",
+  "幻影130":"Shadow 130", "幻影150":"Shadow 150", "幻影160":"Shadow 160",
+  "利剑150":"Sword 150", "威龙150":"Dragon 150", "威龙160":"Dragon 160",
+  "战舰150":"Warship 150", "战舰160":"Warship 160", "战马160":"Warhorse 160",
+  "战神二代160":"War God II 160", "战狼160自卸":"Wolf 160 Tipper",
+  "霸王龙160自卸":"Tyranno 160 Tipper", "霸道180":"Badao 180",
+  "威龙180":"Dragon 180", "威卡160":"Weika 160"
+};
+function offerName(model, lang) {
+  if (!lang || lang === 'zh') return model;
+  return OFFER_NAME_LATIN[model] || model;
+}
