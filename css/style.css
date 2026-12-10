@@ -664,3 +664,35 @@ body.jnx-modal-open { overflow: hidden; }
 .jnx-lightbox .lb-prev { left: 20px; }
 .jnx-lightbox .lb-next { right: 20px; }
 @media (max-width: 560px) { .jnx-lightbox .lb-nav { width: 38px; height: 38px; font-size: 22px; } .jnx-lightbox .lb-prev { left: 8px; } .jnx-lightbox .lb-next { right: 8px; } }
+
+/* ---------- 型号目录（SEO 静态内容） ---------- */
+#model-directory { padding-block: 64px; }
+.md-group {
+  font-size: 15px; font-weight: 600; color: var(--primary);
+  margin: 0 0 14px; letter-spacing: .2px;
+}
+.md-group + .md-list { margin-bottom: 34px; }
+.md-count {
+  font-size: 12px; font-weight: 500; color: var(--muted);
+  background: var(--bg-soft); padding: 2px 9px; border-radius: 20px;
+  margin-left: 8px; vertical-align: 1px;
+}
+.md-list {
+  list-style: none; display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+}
+.md-list li {
+  padding: 13px 16px; background: #fff;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.md-list li b {
+  display: block; font-size: 13.5px; font-weight: 600;
+  color: var(--primary); margin-bottom: 5px;
+}
+.md-list li span {
+  display: block; font-size: 12.5px; line-height: 1.65; color: var(--text-mid);
+}
+@media (max-width: 560px) {
+  #model-directory { padding-block: 44px; }
+  .md-list { grid-template-columns: 1fr; }
+}
