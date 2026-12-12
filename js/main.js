@@ -228,8 +228,8 @@ function closeDetailModal() {
 }
 
 function productCard2W(p, idx, featured) {
-  // 图02起为真实车型图（图01为画册封面，跳过）
-  const img = `images/products/bike_2w_${String(idx+2).padStart(2,'0')}.jpg`;
+  // 每款车自带固定图片，避免增删车型时图片错位
+  const img = p.img || `images/products/bike_2w_${String(idx+2).padStart(2,'0')}.jpg`;
   const id = registerDetail(p, '2w', img, 'prod.series2w');
   return `<article class="product-card" data-type="2w">
     <div class="product-media">${pic(img, p.model, 720, 480, 'prod-img')}</div>

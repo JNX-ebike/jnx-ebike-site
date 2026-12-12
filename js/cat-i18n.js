@@ -4,7 +4,7 @@
    语言包按需加载 js/cat-<lang>.js（window.__JNX_CAT[lang]）。
    新增语言：重跑 build_cat_i18n.py。
    ============================================================ */
-const CAT_RV = '20261212a';
+const CAT_RV = '20261212b';
 const CAT_LOADED = {};
 
 function loadCatLang(lang) {

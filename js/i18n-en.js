@@ -126,6 +126,7 @@ window.__JNX_LANG = {
   "pl.passenger": "Passenger 3W",
   "pl.cargo": "Cargo 3W",
   "pl.cargo2w": "Two-Wheel Cargo",
+  "prod.cargo2w": "Two-Wheel Cargo",
   "pl.hint": "All models support OEM/ODM customization. Specifications are indicative — send us your requirements for a quote.",
   "ab.h1": "About Juenengxing",
   "ab.p1": "Nanjing Juenengxing New Energy Technology Co., Ltd. (JNX EBIKE), founded in 2026 and based in Nanjing, Jiangsu, is a technology enterprise focused on the R&D and export of new-energy vehicles.",

@@ -25,33 +25,32 @@ const COMPANY = {
 // ---------- 两轮车产品 (真实车型 + 真实参数) ----------
 // 顺序与PDF页面严格对应：图02=page2(H8)...图21=page21(Yellow Bike)
 const BIKES_2W = [
-  { model:"H8",            battery:"48V/60V/72V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"GM8",           battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"GM6",           battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"Xiao Jiu",      battery:"48V/60V/72V 20Ah", motor:"27H High-Efficiency", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"National Standard, USB, 3-Speed" },
-  { model:"Cangqiong",     battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"National Standard, USB, 3-Speed" },
-  { model:"Divine Turtle", battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"Sun Turtle",    battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"V6",            battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"V1",            battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"Kunlun",        battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"JNX S-01",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"JNX S-02",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"JNX S-03",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"JNX S-04",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"JNX S-05",      battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"JNX S-06",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"JNX S-07",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"Little Whirlwind", battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"18x2.5 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"Harley",        battery:"60V/72V 30Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Wide Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" },
-  { model:"Yellow Bike",   battery:"60V/72V 20Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" }
+{ model:"H8",            battery:"48V/60V/72V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_02.jpg" },
+  { model:"GM8",           battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_03.jpg" },
+  { model:"Xiao Jiu",      battery:"48V/60V/72V 20Ah", motor:"27H High-Efficiency", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"National Standard, USB, 3-Speed", img:"images/products/bike_2w_05.jpg" },
+  { model:"Cangqiong",     battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"National Standard, USB, 3-Speed", img:"images/products/bike_2w_06.jpg" },
+  { model:"Divine Turtle", battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_07.jpg" },
+  { model:"V1",            battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_10.jpg" },
+  { model:"Kunlun",        battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_11.jpg" },
+  { model:"JNX S-03",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_14.jpg" },
+  { model:"JNX S-05",      battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_16.jpg" },
+  { model:"JNX S-06",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_17.jpg" },
+  { model:"Little Whirlwind", battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"18x2.5 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_19.jpg" },
+  { model:"Harley",        battery:"60V/72V 30Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Wide Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_20.jpg" },
+  { model:"Yellow Bike",   battery:"60V/72V 20Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_21.jpg" },
 ];
 
 // ---------- 两轮货运车（2026-12 新增，复用现有车型图片） ----------
 const BIKES_2W_CARGO = [
-  { model:"Dali Wang",    cn:"大力王",   battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_15.jpg", spec:"48V/60V 20Ah · 27H motor · front disc · tubeless tires · USB, dual remote alarm, 3-speed" },
-  { model:"Niu Mo Wang",  cn:"牛魔王",   battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_17.jpg", spec:"48V/60V 20Ah · 27H motor · front disc · tubeless tires · USB, dual remote alarm, 3-speed" },
-  { model:"Niu Mo Wang 2",cn:"牛魔王2",  battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_12.jpg", spec:"48V/60V 20Ah · 27H motor · front disc · tubeless tires · USB, dual remote alarm, 3-speed" }
+  { model:"Dali Wang",    cn:"大力王",  battery:"48V/60V 20Ah", motor:"27H High-Efficiency", ctrl:"12-tube 25A", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
+    img:"images/products/bike_cargo_15.jpg",
+    spec:"48V/60V 20Ah · 27H motor · 12-tube 25A · front disc · tubeless tires · USB, dual remote alarm, 3-speed" },
+  { model:"Niu Mo Wang",  cn:"牛魔王",  battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
+    img:"images/products/bike_cargo_25.jpg",
+    spec:"60V/72V 30Ah · 30H motor · 12-tube 33A · front & rear disc · 3.00-10 tubeless · USB, dual remote alarm, 3-speed" },
+  { model:"Xiao Xiao Niu",cn:"小小牛",  battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
+    img:"images/products/bike_cargo_26.jpg",
+    spec:"60V/72V 30Ah · 30H motor · 12-tube 33A · front disc · 3.00-10 tubeless · USB, dual remote alarm, 3-speed" }
 ];
 
 // ---------- 三轮车产品 (真实车型 + 真实参数) ----------
