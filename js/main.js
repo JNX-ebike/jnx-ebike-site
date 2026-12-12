@@ -6,11 +6,16 @@
 // 说明：曾用 jsDelivr 加速，但 jsDelivr 对本仓库的图片一律 301 到 raw.githubusercontent.com，
 // 国内访问该域名会超时，浏览器要等失败后才回退，反而比直连更慢，故改回同源。
 // 现在统一输出 WebP（体积约为 JPG 的一半），由 <picture> 自动兜底 JPG。
+// 图片缓存版本，与页面 rv 同步
+const IMG_RV = '20261212g';
+
 function pic(path, alt, w, h, cls) {
   const jpg = String(path).replace(/^\.\//, '');
   const webp = jpg.replace(/\.(jpe?g|png)$/i, '.webp');
-  return '<picture><source type="image/webp" srcset="' + webp + '">' +
-    '<img src="' + jpg + '" width="' + w + '" height="' + h + '" alt="' + alt +
+  // 图片版本号：替换同名图片后靠它绕过浏览器/边缘缓存
+  const v = '?v=' + IMG_RV;
+  return '<picture><source type="image/webp" srcset="' + webp + v + '">' +
+    '<img src="' + jpg + v + '" width="' + w + '" height="' + h + '" alt="' + alt +
     '" loading="lazy" decoding="async" class="' + cls + '"></picture>';
 }
 
@@ -152,7 +157,12 @@ function specRows(p, kind) {
     return [['spec.battery',p.battery],['spec.motor',p.motor],['spec.brake',p.brake],['spec.tire',p.tire],['spec.size',p.size]];
   }
   if (kind === '2w') {
-    return [['spec.battery',p.battery],['spec.motor',p.motor],['spec.brake',p.brake],['spec.tire',p.tire],['spec.extra',p.extra]];
+    const rows = [['spec.battery',p.battery],['spec.motor',p.motor]];
+    if (p.ctrl) rows.push(['spec.ctrl',p.ctrl]);
+    rows.push(['spec.brake',p.brake],['spec.tire',p.tire]);
+    if (p.size) rows.push(['spec.size',p.size]);
+    rows.push(['spec.extra',p.extra]);
+    return rows;
   }
   return [['spec.size',p.size],['spec.motor',p.motor],['spec.brake',p.brake],['spec.tire',p.tire],['spec.weight',p.weight]];
 }
@@ -227,13 +237,28 @@ function closeDetailModal() {
   activeDetailId = null;
 }
 
+// 卡片类型角标：让客户一眼看出这台车属于哪一类
+function typeBadge(key) {
+  const MAP = {
+    'pl.passenger': '#2563eb',   // 客运三轮
+    'pl.cargo':     '#0d9488',   // 货运三轮
+    'pl.dump':      '#b45309',   // 自卸三轮
+    'pl.cargo2w':   '#0e7490',   // 两轮货运
+    'pl.2w':        '#475569',   // 普通两轮
+    'pl.2wmoto':    '#6d28d9'    // 电摩
+  };
+  if (!MAP[key]) return '';
+  return '<span class="product-tag" style="background:' + MAP[key] + '">' + escapeHtml(t(key)) + '</span>';
+}
+
 function productCard2W(p, idx, featured) {
   // 每款车自带固定图片，避免增删车型时图片错位
   const img = p.img || `images/products/bike_2w_${String(idx+2).padStart(2,'0')}.jpg`;
   const label = (currentLang === 'zh' && p.cn) ? p.cn : p.model;
-  const id = registerDetail(p, '2w', img, 'prod.series2w');
-  return `<article class="product-card" data-type="2w">
-    <div class="product-media">${pic(img, label, 720, 480, 'prod-img')}</div>
+  const isMoto = p.type === '2wmoto';
+  const id = registerDetail(p, '2w', img, isMoto ? 'prod.seriesMoto' : 'prod.series2w');
+  return `<article class="product-card" data-type="${p.type || '2w'}">
+    <div class="product-media">${typeBadge(isMoto ? 'pl.2wmoto' : 'pl.2w')}${pic(img, label, 720, 480, 'prod-img')}</div>
     <div class="product-body">
       <h3>${escapeHtml(label)}</h3>
       ${detailBtn(id)}
@@ -246,7 +271,7 @@ function productCard2WCargo(p) {
   const label = (currentLang === 'zh' && p.cn) ? p.cn : p.model;
   const id = registerDetail(p, '2wcargo', img, 'prod.cargo2w');
   return `<article class="product-card" data-type="2wcargo">
-    <div class="product-media">${pic(img, label, 720, 480, 'prod-img')}</div>
+    <div class="product-media">${typeBadge('pl.cargo2w')}${pic(img, label, 720, 480, 'prod-img')}</div>
     <div class="product-body">
       <h3>${escapeHtml(label)}</h3>
       ${detailBtn(id)}
@@ -255,11 +280,13 @@ function productCard2WCargo(p) {
 }
 
 function productCard3W(p, idx, tagIdx) {
-  // idx 用于对应原始产品图片；tagIdx 保留兼容旧调用
-  const img = TRI_IMAGES[idx % TRI_IMAGES.length];
+  // 每款车自带固定图片，避免增删车型时图片错位
+  const img = p.img || TRI_IMAGES[idx % TRI_IMAGES.length];
+  const dt = p.type === 'dump' ? '3wdump' : (p.type === 'cargo' ? '3wcargo' : '3wpass');
+  const badge = p.type === 'dump' ? 'pl.dump' : (p.type === 'cargo' ? 'pl.cargo' : 'pl.passenger');
   const id = registerDetail(p, '3w', img, 'prod.series3w');
-  return `<article class="product-card" data-type="${p.type}">
-    <div class="product-media">${pic(img, p.model, 720, 480, 'prod-img')}</div>
+  return `<article class="product-card" data-type="${dt}">
+    <div class="product-media">${typeBadge(badge)}${pic(img, p.model, 720, 480, 'prod-img')}</div>
     <div class="product-body">
       <h3>${escapeHtml(p.model)}</h3>
       ${detailBtn(id)}
@@ -293,12 +320,24 @@ function renderProducts() {
   const featured = document.getElementById('featured-grid');
   if (featured) {
     let html = '';
-    // 2026 特供系列优先展示
-    BIKES_SPECIAL.slice(0,3).forEach((p,i)=> html += productCardSpecial(p, i));
-    html += productCard2W(BIKES_2W[0], 0, true);
-    html += productCard2W(BIKES_2W[1], 1, true);
-    // 三轮客运放在最后
-    html += productCard3W(BIKES_3W[0], 0, 9);
+    const pickBy = (arr, model) => (arr || []).find(x => x.model === model);
+    // 首页六款：按客户指定的顺序陈列（三轮客运 → 两轮货运 → 特供 → 货运三轮 → 特供 → 山地车）
+    const seq = [
+      () => productCard3W(BIKES_3W[0], 0, 0),                                   // 1 三轮客运 TUKTUK B6-6
+      () => { const p = pickBy(BIKES_2W_CARGO, 'Yingzhao'); return p ? productCard2WCargo(p) : ''; },  // 2 两轮货运 英招
+      () => { const p = pickBy(BIKES_SPECIAL, 'JNX Special 10'); return p ? productCardSpecial(p, 9) : ''; },
+      () => { const p = pickBy(BIKES_OFFER, '爬坡王160'); return p ? productCardOffer(p, 5) : ''; },
+      () => { const p = pickBy(BIKES_SPECIAL, 'JNX Special 03'); return p ? productCardSpecial(p, 2) : ''; },
+      () => { const p = pickBy(BIKES_2W, 'Shangao'); return p ? productCard2W(p, 13, true) : ''; }        // 6 山地车
+    ];
+    seq.forEach(fn => html += fn());
+    if (!html) {
+      // 兜底：数据异常时退回原顺序
+      BIKES_SPECIAL.slice(0, 3).forEach((p, i) => html += productCardSpecial(p, i));
+      html += productCard2W(BIKES_2W[0], 0, true);
+      html += productCard2W(BIKES_2W[1], 1, true);
+      html += productCard3W(BIKES_3W[0], 0, 9);
+    }
     featured.innerHTML = html;
     // 翻译新注入的动态文本
     featured.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.getAttribute('data-i18n')));
@@ -311,9 +350,10 @@ function renderProducts() {
     BIKES_SPECIAL.forEach((p,i)=> html += productCardSpecial(p, i));
     BIKES_2W.forEach((p,i)=> html += productCard2W(p, i, false));
     if (typeof BIKES_2W_CARGO !== 'undefined') BIKES_2W_CARGO.forEach(p=> html += productCard2WCargo(p));
-    // 三轮车按 type 分组，保留原数组下标以对应正确的产品图片
-    BIKES_3W.forEach((p,i)=>{ if (p.type === 'cargo')     html += productCard3W(p, i, 9); });
+    // 三轮车按 type 分组：客运 → 货运 → 自卸
     BIKES_3W.forEach((p,i)=>{ if (p.type === 'passenger') html += productCard3W(p, i, 9); });
+    BIKES_3W.forEach((p,i)=>{ if (p.type === 'cargo')     html += productCard3W(p, i, 9); });
+    BIKES_3W.forEach((p,i)=>{ if (p.type === 'dump')      html += productCard3W(p, i, 9); });
     // 2026 特惠三轮车（来源：2026特惠三轮车.xlsx）
     if (typeof BIKES_OFFER !== 'undefined') BIKES_OFFER.forEach((p,i)=> html += productCardOffer(p, i));
     allGrid.innerHTML = html;

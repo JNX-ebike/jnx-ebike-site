@@ -25,70 +25,117 @@ const COMPANY = {
 // ---------- 两轮车产品 (真实车型 + 真实参数) ----------
 // 顺序与PDF页面严格对应：图02=page2(Dangkang / 当康)...图21=page21(Dijiang / 帝江)
 const BIKES_2W = [
-{ model:"Dangkang", cn:"当康",            battery:"48V/60V/72V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_02.jpg" },
-  { model:"Fuzhu", cn:"夫诸",           battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_03.jpg" },
-  { model:"Bifang", cn:"毕方",      battery:"48V/60V/72V 20Ah", motor:"27H High-Efficiency", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"National Standard, USB, 3-Speed", img:"images/products/bike_2w_05.jpg" },
-  { model:"Jiliang", cn:"吉量",     battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"National Standard, USB, 3-Speed", img:"images/products/bike_2w_06.jpg" },
-  { model:"Xuangui", cn:"旋龟", battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_07.jpg" },
-  { model:"Jiuwei", cn:"九尾",            battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_10.jpg" },
-  { model:"Luwu", cn:"陆吾",        battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_11.jpg" },
-  { model:"Zouwu", cn:"驺吾",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_14.jpg" },
-  { model:"Chenghuang", cn:"乘黄",      battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_16.jpg" },
-  { model:"Tiangou", cn:"天狗",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_17.jpg" },
-  { model:"Qingniao", cn:"青鸟", battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"18x2.5 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_19.jpg" },
-  { model:"Yinglong", cn:"应龙",        battery:"60V/72V 30Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Wide Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_20.jpg" },
-  { model:"Dijiang", cn:"帝江",   battery:"60V/72V 20Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_21.jpg" },
+{ model:"Dangkang", cn:"当康",            battery:"48V/60V/72V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", type:"2w", img:"images/products/bike_2w_02.jpg" },
+  { model:"Fuzhu", cn:"夫诸",           battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", type:"2w", img:"images/products/bike_2w_03.jpg" },
+  { model:"Bifang", cn:"毕方",      battery:"48V/60V/72V 20Ah", motor:"27H High-Efficiency", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"National Standard, USB, 3-Speed", type:"2w", img:"images/products/bike_2w_05.jpg" },
+  { model:"Jiliang", cn:"吉量",     battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"National Standard, USB, 3-Speed", type:"2w", img:"images/products/bike_2w_06.jpg" },
+  { model:"Xuangui", cn:"旋龟", battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", type:"2w", img:"images/products/bike_2w_07.jpg" },
+  { model:"Jiuwei", cn:"九尾",            battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", type:"2w", img:"images/products/bike_2w_10.jpg" },
+  { model:"Luwu", cn:"陆吾",        battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", type:"2w", img:"images/products/bike_2w_11.jpg" },
+  { model:"Zouwu", cn:"驺吾",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", type:"2w", img:"images/products/bike_2w_14.jpg" },
+  { model:"Chenghuang", cn:"乘黄",      battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", type:"2w", img:"images/products/bike_2w_16.jpg" },
+  { model:"Tiangou", cn:"天狗",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", type:"2w", img:"images/products/bike_2w_17.jpg" },
+  { model:"Qingniao", cn:"青鸟", battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"18x2.5 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", type:"2w", img:"images/products/bike_2w_19.jpg" },
+  { model:"Yinglong", cn:"应龙",        battery:"60V/72V 30Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Wide Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", type:"2wmoto", img:"images/products/bike_2w_20.jpg" },
+  { model:"Dijiang", cn:"帝江",   battery:"60V/72V 20Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", type:"2wmoto", img:"images/products/bike_2w_21.jpg" },
+// ---------- 2026 PDF 全量补充（两轮车，来源：南京珏能行电动车产品手册.pdf 第 22-66 页）
+// 命名取《山海经》异兽，参数取自手册中文原文
+  { model:"Baize", cn:"白泽", battery:"48V/60V 20Ah", motor:"24H High-Efficiency", ctrl:"12-tube 25A", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2w", img:"images/products/bike_2w_p04.jpg" },
+  { model:"Zhulong", cn:"烛龙", battery:"48V/60V 20Ah", motor:"24H High-Efficiency", ctrl:"12-tube 28A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2w", img:"images/products/bike_2w_p08.jpg" },
+  { model:"Qilin", cn:"麒麟", battery:"48V/60V 20Ah", motor:"24H High-Efficiency", ctrl:"12-tube 28A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2w", img:"images/products/bike_2w_p09.jpg" },
+  { model:"Xuanfeng", cn:"玄蜂", battery:"48V/60V 20Ah", motor:"27H High-Efficiency", ctrl:"12-tube 25A", brake:"Front Disc", tire:"Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2w", img:"images/products/bike_2w_p12.jpg" },
+  { model:"Qiongqi", cn:"穷奇", battery:"48V/60V 20Ah", motor:"27H High-Efficiency", ctrl:"12-tube 25A", brake:"Front Disc", tire:"Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2w", img:"images/products/bike_2w_p13.jpg" },
+  { model:"Taotie", cn:"饕餮", battery:"48V/60V 20Ah", motor:"27H High-Efficiency", ctrl:"12-tube 25A", brake:"Front Disc", tire:"Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2w", img:"images/products/bike_2w_p18.jpg" },
+  { model:"Shangao", cn:"山膏", battery:"48V 20Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2w", img:"images/products/bike_2w_p22.jpg" },
+  { model:"Taowu", cn:"梼杌", battery:"60V/72V 20Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p23.jpg" },
+  { model:"Tianma", cn:"天马", battery:"60V/72V 20Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p24.jpg" },
+  { model:"Tianwu", cn:"天吴", battery:"48V/60V/72V 20Ah", motor:"24H High-Efficiency", ctrl:"12-tube 30A", brake:"Front & Rear Disc", tire:"90/80-12 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2w", img:"images/products/bike_2w_p27.jpg" },
+  { model:"Xiqu", cn:"犀渠", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 45A", brake:"Front & Rear Disc", tire:"120/70-12 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p28.jpg" },
+  { model:"Qingluan", cn:"青鸾", battery:"60V/72V 30Ah", motor:"27H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"90/90-12 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p29.jpg" },
+  { model:"Chongming", cn:"重明", battery:"60V/72V 30Ah", motor:"27H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"90/90-12 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p30.jpg" },
+  { model:"Baihu", cn:"白虎", battery:"60V/72V 30Ah", motor:"27H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"90/90-12 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p31.jpg" },
+  { model:"Tengshe", cn:"腾蛇", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 35A", brake:"Front & Rear Disc", tire:"90/90-12 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p32.jpg" },
+  { model:"Si", cn:"兕", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p33.jpg" },
+  { model:"Xingxing", cn:"狌狌", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 50A", brake:"Front & Rear Disc", tire:"120/70-12 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p34.jpg" },
+  { model:"Bo", cn:"駮", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"90/90-12 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p35.jpg" },
+  { model:"Zheng", cn:"狰", battery:"60V/72V 20Ah", motor:"30H High-Efficiency", ctrl:"12-tube 35A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p36.jpg" },
+  { model:"Zhujian", cn:"诸犍", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 45A", brake:"Front & Rear Disc", tire:"110/70-12 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p37.jpg" },
+  { model:"Zouyu", cn:"驺虞", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 35A", brake:"Front & Rear Disc", tire:"90/90-12 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p38.jpg" },
+  { model:"Huan", cn:"讙", battery:"48V/60V/72V 20Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2w", img:"images/products/bike_2w_p39.jpg" },
+  { model:"Qingwen", cn:"青鴍", battery:"60V/72V 30Ah", motor:"1500W 35H High-Speed", ctrl:"Dual 12-tube reinforced module", brake:"Front Linked Disc", tire:"3.00-10 Tubeless", extra:"USB charging, NFC unlock, Bluetooth speaker, aluminum wheels, LED lights", type:"2wmoto", img:"images/products/bike_2w_p40.jpg" },
+  { model:"Shen", cn:"蜃", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 45A", brake:"Front & Rear Disc", tire:"110/70/12 Tubeless", extra:"Embossed and frosted seat cushion, one-click repair, reversing, dual flashing, cool LED color lights for the entire vehicle", type:"2wmoto", img:"images/products/bike_2w_p41.jpg" },
+  { model:"Pixiu", cn:"貔貅", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p42.jpg" },
+  { model:"Xuanbao", cn:"玄豹", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p43.jpg" },
+  { model:"Pi", cn:"罴", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p44.jpg" },
+  { model:"Kuangniao", cn:"狂鸟", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p45.jpg" },
+  { model:"Zhu", cn:"鴸", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p46.jpg" },
+  { model:"Huangwu", cn:"黄鷔", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p47.jpg" },
+  { model:"Xuanniao", cn:"玄鸟", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p48.jpg" },
+  { model:"Juru", cn:"狙如", battery:"60V/72V 20Ah", motor:"24H High-Efficiency", ctrl:"12-tube 30A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p49.jpg" },
+  { model:"Liangqu", cn:"梁渠", battery:"60V/72V 20Ah", motor:"27H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p50.jpg" },
+  { model:"Yonghe", cn:"雍和", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p51.jpg" },
+  { model:"Fei", cn:"蜚", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p52.jpg" },
+  { model:"Jiufeng", cn:"九凤", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p53.jpg" },
+  { model:"Qiangliang", cn:"强良", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p54.jpg" },
+  { model:"Shuhai", cn:"竖亥", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p55.jpg" },
+  { model:"Wangxiang", cn:"罔象", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p56.jpg" },
+  { model:"Yayu", cn:"猰貐", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p57.jpg" },
+  { model:"Zaochi", cn:"凿齿", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p58.jpg" },
+  { model:"Yu", cn:"蜮", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p59.jpg" },
+  { model:"Suanyu", cn:"酸与", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p60.jpg" },
+  { model:"Gudiao", cn:"蛊雕", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p61.jpg" },
+  { model:"Qinyuan", cn:"钦原", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p62.jpg" },
+  { model:"Huashe", cn:"化蛇", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p63.jpg" },
+  { model:"Bashe", cn:"巴蛇", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p64.jpg" },
+  { model:"Feiyi", cn:"肥遗", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p65.jpg" },
+  { model:"Xiangliu", cn:"相柳", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB function, dual remote control alarm, three speed transmission, and optional bumper box", type:"2wmoto", img:"images/products/bike_2w_p66.jpg" },
 ];
 
 // ---------- 两轮货运车（2026-12；名字取《山海经》异兽） ----------
 const BIKES_2W_CARGO = [
   // 鹿蜀 —《南山经》「其状如马而白首，其文如虎而赤尾……佩之宜子孙」：宜子孙、旺生意，走量入门款
-  { model:"Lushu",    cn:"鹿蜀", battery:"48V/60V 20Ah", motor:"27H High-Efficiency", ctrl:"12-tube 25A", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
+  { type:"2wcargo", model:"Lushu",    cn:"鹿蜀", battery:"48V/60V 20Ah", motor:"27H High-Efficiency", ctrl:"12-tube 25A", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
     img:"images/products/bike_cargo_15.jpg",
     spec:"48V/60V 20Ah · 27H motor · 12-tube 25A · front disc · tubeless tires · USB, dual remote alarm, 3-speed" },
   // 夔牛 —《大荒东经》「状如牛，苍身而无角，一足……其光如日月，其声如雷」：雷神之牛，力大无穷，顶配载重款
-  { model:"Kuiniu",   cn:"夔牛", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
+  { type:"2wcargo", model:"Kuiniu",   cn:"夔牛", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
     img:"images/products/bike_cargo_25.jpg",
     spec:"60V/72V 30Ah · 30H motor · 12-tube 33A · front & rear disc · 3.00-10 tubeless · USB, dual remote alarm, 3-speed" },
   // 英招 —《西山经》「马身而人面，虎文而鸟翼，徇于四海」：巡行四海，续航远行
-  { model:"Yingzhao", cn:"英招", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
+  { type:"2wcargo", model:"Yingzhao", cn:"英招", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
     img:"images/products/bike_cargo_26.jpg",
     spec:"60V/72V 30Ah · 30H motor · 12-tube 33A · front disc · 3.00-10 tubeless · USB, dual remote alarm, 3-speed" }
 ];
 
 // ---------- 三轮车产品 (真实车型 + 真实参数) ----------
 const BIKES_3W = [
-  { model:"TUKTUK B6-6",     size:"2700×1250×1750mm", motor:"72V / 2000W-3000W", brake:"Front 130 / Rear 180 Drum", tire:"4.00-12", weight:"300 kg", type:"passenger" },
-  { model:"TUKTUK B6S2-Z26", size:"2650×1260×1780mm", motor:"72V / 2000W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12", weight:"315 kg", type:"passenger" },
-  { model:"TUKTUK B6S3-Z26", size:"2650×1260×1780mm", motor:"72V / 2000W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12 / 125/65-12", weight:"340 kg", type:"passenger" },
-  { model:"TUKTUK B9H2-L26", size:"2980×1260×1820mm", motor:"72V / 2500W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12", weight:"370 kg", type:"passenger" },
-  { model:"TUKTUK B9L2-L26", size:"3300×1260×1820mm", motor:"72V / 2500W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12 / 125/65-12", weight:"370 kg", type:"passenger" },
-  { model:"TUKTUK C6S2-V",   size:"2600×1330×1900mm", motor:"72V / 2000W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"125/65-12 Tubeless", weight:"350 kg", type:"passenger" },
-  { model:"TUKTUK C9S2-L26", size:"3430×1350×1860mm", motor:"72V / 2500W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"135/65-12 Tubeless", weight:"370 kg", type:"passenger" },
-  { model:"TUKTUK VIGO",     size:"3000×1050×1810mm", motor:"1500W / 1800W", brake:"Front Disc 220 / Rear Drum", tire:"4.00-12", weight:"255 kg", type:"passenger" },
-  { model:"Feike G9-X1",     size:"2980×1260×1760mm", motor:"72V / 2500W-3000W", brake:"Front Disc 220 / Rear 220", tire:"4.00-12", weight:"350 kg", type:"passenger" },
-  { model:"VEWO Cargo",      size:"3430×1380×2190mm", motor:"1800W / 2000W", brake:"Front Disc 220 / Rear Drum 180", tire:"5.00-12", weight:"350 kg", type:"cargo" },
-  { model:"JX-01 Cargo",     size:"3200×1200×1430mm", motor:"60V/72V 1200W-1500W", brake:"Front 130 Hand / Rear 160 Drum", tire:"—", weight:"255 kg", type:"cargo" },
-  { model:"Yake 02 Taxi",    size:"2850×1010×1890mm", motor:"1200W / 1500W", brake:"Front 130 / Rear 160 Drum", tire:"4.00-12", weight:"255 kg", type:"passenger" },
-  { model:"JX Cargo",        size:"3130×1280×2040mm", motor:"1500W / 1800W", brake:"Hydraulic & Drum", tire:"4.00-12", weight:"330 kg", type:"cargo" },
-  { model:"Yake 07L",        size:"3200×1045×1805mm", motor:"1200W / 1500W", brake:"Front 130 / Rear 160 Drum", tire:"4.00-12", weight:"268 kg", type:"cargo" },
-  { model:"Yake 07S",        size:"2480×1000×1860mm", motor:"1200W / 1500W", brake:"Front 130 / Rear 160 Drum", tire:"4.00-12", weight:"238 kg", type:"cargo" },
-  { model:"1.1 Small Flatbed",size:"2500×900×1104mm", motor:"60V 500W-600W", brake:"Front 110 / Rear 130 Drum", tire:"—", weight:"113 kg", type:"cargo" },
-  { model:"1.6 Warrior Dump", size:"3050×1180×1350mm", motor:"60V 1200W-1500W", brake:"Front 130 Hand / Rear 160 Drum", tire:"—", weight:"215 kg", type:"cargo" },
-  { model:"1.8 Double Girder",size:"3250×1380×1430mm", motor:"60V/72V 1800W-2000W", brake:"Front 180 Disc + Rear Disc", tire:"—", weight:"300 kg", type:"cargo" },
-  { model:"1.8 Wolf + Canopy",size:"3200×1400×1860mm", motor:"60V/72V 1800W-2000W", brake:"Front 180 Disc + Rear Disc", tire:"—", weight:"310 kg", type:"cargo" }
+  // ===== 客运三轮（全棚封闭式 / 敞篷观光出租车）=====
+  { model:"TUKTUK B6-6",      size:"2700×1250×1750mm", motor:"72V / 2000W-3000W", brake:"Front 130 / Rear 180 Drum", tire:"4.00-12", weight:"300 kg", type:"passenger", img:"images/products/tc_image7.jpg" },
+  { model:"TUKTUK B6S2-Z26",  size:"2650×1260×1780mm", motor:"72V / 2000W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12", weight:"315 kg", type:"passenger", img:"images/products/tc_image10.jpg" },
+  { model:"TUKTUK B6S3-Z26",  size:"2650×1260×1780mm", motor:"72V / 2000W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12 / 125/65-12", weight:"340 kg", type:"passenger", img:"images/products/tc_image8.jpg" },
+  { model:"TUKTUK B9H2-L26",  size:"2980×1260×1820mm", motor:"72V / 2500W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12", weight:"370 kg", type:"passenger", img:"images/products/tc_image6.jpg" },
+  { model:"TUKTUK B9L2-L26",  size:"3300×1260×1820mm", motor:"72V / 2500W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12 / 125/65-12", weight:"370 kg", type:"passenger", img:"images/products/tc_image3.jpg" },
+  { model:"TUKTUK C6S2-V",    size:"2600×1330×1900mm", motor:"72V / 2000W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"125/65-12 Tubeless", weight:"350 kg", type:"passenger", img:"images/products/tc_image9.jpg" },
+  { model:"TUKTUK C9S2-L26",  size:"3430×1350×1860mm", motor:"72V / 2500W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"135/65-12 Tubeless", weight:"370 kg", type:"passenger", img:"images/products/tc_image11.jpg" },
+  { model:"Feike G9-X1",      size:"2980×1260×1760mm", motor:"72V / 2500W-3000W", brake:"Front Disc 220 / Rear 220", tire:"4.00-12", weight:"350 kg", type:"passenger", img:"images/products/tc_image4.jpg" },
+  { model:"Yake 02 Taxi",     size:"2850×1010×1890mm", motor:"1200W / 1500W", brake:"Front 130 / Rear 160 Drum", tire:"4.00-12", weight:"255 kg", type:"passenger", img:"images/products/tc_image16.jpg" },
+  { model:"TUKTUK VIGO",      size:"3000×1050×1810mm", motor:"1500W / 1800W", brake:"Front Disc 220 / Rear Drum", tire:"4.00-12", weight:"255 kg", type:"passenger", img:"images/products/tc_image12.jpg" },
+  // ===== 货运三轮（平板 / 栏板 / 篷布货箱，含封闭驾驶室款）=====
+  { model:"VEWO Cargo",       size:"3430×1380×2190mm", motor:"1800W / 2000W", brake:"Front Disc 220 / Rear Drum 180", tire:"5.00-12", weight:"350 kg", type:"cargo", img:"images/products/tc_image19.jpg" },
+  { model:"JX-01 Cargo",      size:"3200×1200×1430mm", motor:"60V/72V 1200W-1500W", brake:"Front 130 Hand / Rear 160 Drum", tire:"—", weight:"255 kg", type:"cargo", img:"images/products/tc_image17.jpg" },
+  { model:"JX Cargo",         size:"3130×1280×2040mm", motor:"1500W / 1800W", brake:"Hydraulic & Drum", tire:"4.00-12", weight:"330 kg", type:"cargo", img:"images/products/tc_image21.jpg" },
+  { model:"Yake 07L",         size:"3200×1045×1805mm", motor:"1200W / 1500W", brake:"Front 130 / Rear 160 Drum", tire:"4.00-12", weight:"268 kg", type:"cargo", img:"images/products/tc_image20.jpg" },
+  { model:"Yake 07S",         size:"2480×1000×1860mm", motor:"1200W / 1500W", brake:"Front 130 / Rear 160 Drum", tire:"4.00-12", weight:"238 kg", type:"cargo", img:"images/products/tc_image23.jpg" },
+  { model:"1.1 Small Flatbed",size:"2500×900×1104mm", motor:"60V 500W-600W", brake:"Front 110 / Rear 130 Drum", tire:"—", weight:"113 kg", type:"cargo", img:"images/products/tc_image24.jpg" },
+  { model:"1.8 Wolf + Canopy",size:"3200×1400×1860mm", motor:"60V/72V 1800W-2000W", brake:"Front 180 Disc + Rear Disc", tire:"—", weight:"310 kg", type:"cargo", img:"images/products/tc_image15.jpg" },
+  // ===== 自卸三轮（液压举升货箱）=====
+  { model:"1.6 Warrior Dump", size:"3050×1180×1350mm", motor:"60V 1200W-1500W", brake:"Front 130 Hand / Rear 160 Drum", tire:"—", weight:"215 kg", type:"dump", img:"images/products/tc_image22.jpg" },
+  { model:"1.8 Double Girder",size:"3250×1380×1430mm", motor:"60V/72V 1800W-2000W", brake:"Front 180 Disc + Rear Disc", tire:"—", weight:"300 kg", type:"dump", img:"images/products/tc_image14.jpg" }
 ];
 
-// 三轮车产品图映射 (裁剪后的干净产品图)
-const TRI_IMAGES = [
-  "images/products/tc_image7.jpg", "images/products/tc_image10.jpg", "images/products/tc_image8.jpg",
-  "images/products/tc_image6.jpg", "images/products/tc_image3.jpg", "images/products/tc_image9.jpg",
-  "images/products/tc_image11.jpg", "images/products/tc_image15.jpg", "images/products/tc_image16.jpg",
-  "images/products/tc_image19.jpg", "images/products/tc_image17.jpg", "images/products/tc_image20.jpg",
-  "images/products/tc_image21.jpg", "images/products/tc_image22.jpg", "images/products/tc_image23.jpg",
-  "images/products/tc_image24.jpg", "images/products/tc_image4.jpg", "images/products/tc_image14.jpg",
-  "images/products/tc_image12.jpg"
-];
+// 三轮车产品图顺序（与 BIKES_3W 一一对应，保留供兼容）
+const TRI_IMAGES = BIKES_3W.map(function(b){ return b.img; });
+
 
 // ---------- 2026 特供系列 (来源: 珏能行产品图册（特供）.pptx，仅取规格参数，不含价格) ----------
 const BIKES_SPECIAL = [
@@ -109,22 +156,12 @@ const BIKES_SPECIAL = [
 
 // ---------- 2026 特惠三轮车 (来源: 2026特惠三轮车.xlsx，价格列为空，故不上线价格) ----------
 const BIKES_OFFER = [
-  { model:"吉利110一代", config:"巨嵩500W永磁电机 分体130 15管控制器 31内簧减震700 前300-12圆，后300-12圆 东岳钢丝轮胎 一脚三刹", note:"", img:"images/products/offer_01.jpg" },
   { model:"吉利110", config:"鸿润达500W电机 分体130变档 12管控制器 31内簧减震700 前300-12圆，后300-12圆轮胎 一脚三刹", note:"", img:"images/products/offer_02.jpg" },
   { model:"吉祥110", config:"鸿润达500W电机 分体130变档 12管控制器 31内簧减震700 前300-12圆，后300-12圆轮胎 一脚三刹", note:"", img:"images/products/offer_03.jpg" },
-  { model:"爬坡王130", config:"鸿润达650W 15管控制器 分体变档130 31内簧减震 前300-12圆 后350-12圆轮胎 一脚三刹 钢板门芯钢板底", note:"可加装简易棚", img:"images/products/offer_04.jpg" },
-  { model:"爬坡王150", config:"鸿润达800W 18管控制器 一体变档160 37外簧减震 前375-12圆 后400-12圆轮胎 一脚三刹 钢板门芯钢板底", note:"可加装简易棚", img:"images/products/offer_05.jpg" },
   { model:"爬坡王160", config:"800W电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 一脚三刹 钢板门芯钢板底", note:"可加装简易棚", img:"images/products/offer_06.jpg" },
-  { model:"幻神130", config:"鸿润达650W35H 15管控制器 分体变档130 31内簧减震 前300-12圆 后350-12圆轮胎 一脚三刹 0.7吉祥门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_07.jpg" },
-  { model:"幻神150", config:"鸿润达800W40H 18管控制器 一体变档160 37外簧减震 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.7吉祥门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_08.jpg" },
   { model:"幻神160", config:"鸿润达800W40H电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.7吉祥门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_09.jpg" },
-  { model:"幻影130", config:"鸿润达650W35H 15管控制器 分体变档130 31内簧减震 前300-12圆 后350-12圆轮胎 一脚三刹 0.8平面门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_10.jpg" },
-  { model:"幻影150", config:"鸿润达800W40H 18管控制器 一体变档160 37外簧减震 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.8平面门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_11.jpg" },
   { model:"幻影160", config:"鸿润达800W40H电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.8平面门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_12.jpg" },
   { model:"利剑150", config:"鸿润达800W40H电机 18管控制器 一体变档160 37外簧减震720 前375-12圆 后400-12圆轮胎 四道梁 一脚三刹0.8平面门芯0.8钢板底", note:"可加装简易棚", img:"images/products/offer_13.jpg" },
-  { model:"威龙150", config:"鸿润达1000W电机 18管控制器 一体变档160 37外簧减震 前375-12 后400-12 一脚三刹 钢板门芯钢板底工程斗 大手摇玻璃", note:"", img:"images/products/offer_14.jpg" },
-  { model:"威龙160", config:"鸿润达1000W电机 18管控制器 一体变档160 37外簧减震 前375-12 后400-12 一脚三刹 钢板门芯钢板底工程斗 大手摇玻璃", note:"", img:"images/products/offer_15.jpg" },
-  { model:"战舰150", config:"鸿润达800W电机 18管控制器 一体变档160 37外簧减震 扭力前375-12 后400-12 一脚三刹", note:"", img:"images/products/offer_16.jpg" },
   { model:"战舰160", config:"鸿润达800W电机 18管控制器 一体变档160 37外簧减震 扭力前375-12 后400-12 一脚三刹", note:"", img:"images/products/offer_17.jpg" },
   { model:"战马160", config:"鸿润达1000W50H 双18管控制器 一体变档160全悬浮18齿 37外簧减震 前375-12 后400-12平轮胎 四道梁 一脚三刹", note:"", img:"images/products/offer_18.jpg" },
   { model:"战神二代160", config:"鸿润达1000W50H电机 巨嵩18管控制器 一体变档160全悬浮 37外簧减震 扭力前375-12 后400-12钢丝胎 一脚三刹 420钢板门芯钢板底 一体冲压车架", note:"", img:"images/products/offer_19.jpg" },
