@@ -7,7 +7,7 @@
 // 国内访问该域名会超时，浏览器要等失败后才回退，反而比直连更慢，故改回同源。
 // 现在统一输出 WebP（体积约为 JPG 的一半），由 <picture> 自动兜底 JPG。
 // 图片缓存版本，与页面 rv 同步
-const IMG_RV = '20261212h';
+const IMG_RV = '20261212i';
 
 function pic(path, alt, w, h, cls) {
   const jpg = String(path).replace(/^\.\//, '');
@@ -169,7 +169,7 @@ function specRows(p, kind) {
 
 function registerDetail(p, kind, img, seriesKey) {
   const id = kind + '-' + encodeURIComponent(String(p.model));
-  DETAIL_DATA[id] = { model: p.model, specs: specRows(p, kind), img: img, seriesKey: seriesKey };
+  DETAIL_DATA[id] = { model: p.model, cn: p.cn, specs: specRows(p, kind), img: img, seriesKey: seriesKey };
   return id;
 }
 
@@ -213,7 +213,8 @@ function renderDetailModal(id) {
   activeDetailId = id;
   modal.querySelector('#jnx-detail-media').innerHTML = pic(d.img, d.model, 720, 480, 'prod-img');
   modal.querySelector('#jnx-detail-series').textContent = t(d.seriesKey);
-  modal.querySelector('#jnx-detail-title').textContent = offerName(d.model, currentLang);
+  modal.querySelector('#jnx-detail-title').textContent =
+    (currentLang === 'zh' && d.cn) ? d.cn : offerName(d.model, currentLang);
   modal.querySelector('#jnx-detail-specs').innerHTML = d.specs.map(([k, v]) =>
     '<div class="spec-item"><span><b>' + escapeHtml(t(k)) + '</b>: ' + escapeHtml(specVal(v)) + '</span></div>').join('');
   modal.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.getAttribute('data-i18n')));
@@ -245,7 +246,10 @@ function typeBadge(key) {
     'pl.dump':      '#b45309',   // 自卸三轮
     'pl.cargo2w':   '#0e7490',   // 两轮货运
     'pl.2w':        '#475569',   // 普通两轮
-    'pl.2wmoto':    '#6d28d9'    // 电摩
+    'pl.2wmoto':    '#6d28d9',   // 电摩
+    'pl.speed':     '#dc2626',   // 特供·竞速
+    'pl.storm':     '#0891b2',   // 特供·飓风
+    'pl.aurora':    '#7c3aed'    // 特供·极光
   };
   if (!MAP[key]) return '';
   return '<span class="product-tag" style="background:' + MAP[key] + '">' + escapeHtml(t(key)) + '</span>';
@@ -294,12 +298,18 @@ function productCard3W(p, idx, tagIdx) {
   </article>`;
 }
 
+// 特供系列三支：竞速 / 飓风 / 极光（按外观与配置分段，编号沿用原图册 01–13）
+const SPECIAL_SERIES = { speed: 'pl.speed', storm: 'pl.storm', aurora: 'pl.aurora' };
+const SPECIAL_SERIES_DETAIL = { speed: 'prod.seriesSpeed', storm: 'prod.seriesStorm', aurora: 'prod.seriesAurora' };
+
 function productCardSpecial(p, idx) {
-  const id = registerDetail(p, 'special', p.img, 'prod.seriesSpecial');
+  const key = SPECIAL_SERIES[p.series] || '';
+  const label = (currentLang === 'zh' && p.cn) ? p.cn : p.model;
+  const id = registerDetail(p, 'special', p.img, SPECIAL_SERIES_DETAIL[p.series] || 'prod.seriesSpecial');
   return `<article class="product-card" data-type="special">
-    <div class="product-media">${pic(p.img, p.model, 720, 480, 'prod-img')}</div>
+    <div class="product-media">${typeBadge(key)}${pic(p.img, label, 720, 480, 'prod-img')}</div>
     <div class="product-body">
-      <h3>${escapeHtml(p.model)}</h3>
+      <h3>${escapeHtml(label)}</h3>
       ${detailBtn(id)}
     </div>
   </article>`;
@@ -325,9 +335,9 @@ function renderProducts() {
     const seq = [
       () => productCard3W(BIKES_3W[0], 0, 0),                                   // 1 三轮客运 TUKTUK B6-6
       () => { const p = pickBy(BIKES_2W_CARGO, 'Yingzhao'); return p ? productCard2WCargo(p) : ''; },  // 2 两轮货运 英招
-      () => { const p = pickBy(BIKES_SPECIAL, 'JNX Special 10'); return p ? productCardSpecial(p, 9) : ''; },
+      () => { const p = pickBy(BIKES_SPECIAL, 'JNX Storm 10'); return p ? productCardSpecial(p, 9) : ''; },
       () => { const p = pickBy(BIKES_OFFER, '爬坡王160'); return p ? productCardOffer(p, 5) : ''; },
-      () => { const p = pickBy(BIKES_SPECIAL, 'JNX Special 03'); return p ? productCardSpecial(p, 2) : ''; },
+      () => { const p = pickBy(BIKES_SPECIAL, 'JNX Speed 03'); return p ? productCardSpecial(p, 2) : ''; },
       () => { const p = pickBy(BIKES_2W, 'Shangao'); return p ? productCard2W(p, 13, true) : ''; }        // 6 山地车
     ];
     seq.forEach(fn => html += fn());
