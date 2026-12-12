@@ -110,6 +110,12 @@ function applyOfferDirectoryNames(lang) {
   document.querySelectorAll('#model-directory .md-list b').forEach(el => {
     if (!el.dataset.cn) el.dataset.cn = el.textContent.trim();
     const cn = el.dataset.cn;
+    // 形如「中文 / Latin」的组合名：按语言只保留对应部分
+    if (cn.indexOf(' / ') > -1) {
+      const parts = cn.split(' / ');
+      el.textContent = (lang === 'zh') ? parts[0] : parts.slice(1).join(' / ');
+      return;
+    }
     el.textContent = (lang === 'zh') ? cn : (OFFER_NAME_LATIN[cn] || cn);
   });
 }

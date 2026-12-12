@@ -47,6 +47,13 @@ const BIKES_2W = [
   { model:"Yellow Bike",   battery:"60V/72V 20Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed" }
 ];
 
+// ---------- 两轮货运车（2026-12 新增，复用现有车型图片） ----------
+const BIKES_2W_CARGO = [
+  { model:"Dali Wang",    cn:"大力王",   battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_15.jpg", spec:"48V/60V 20Ah · 27H motor · front disc · tubeless tires · USB, dual remote alarm, 3-speed" },
+  { model:"Niu Mo Wang",  cn:"牛魔王",   battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_17.jpg", spec:"48V/60V 20Ah · 27H motor · front disc · tubeless tires · USB, dual remote alarm, 3-speed" },
+  { model:"Niu Mo Wang 2",cn:"牛魔王2",  battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_12.jpg", spec:"48V/60V 20Ah · 27H motor · front disc · tubeless tires · USB, dual remote alarm, 3-speed" }
+];
+
 // ---------- 三轮车产品 (真实车型 + 真实参数) ----------
 const BIKES_3W = [
   { model:"TUKTUK B6-6",     size:"2700×1250×1750mm", motor:"72V / 2000W-3000W", brake:"Front 130 / Rear 180 Drum", tire:"4.00-12", weight:"300 kg", type:"passenger" },
@@ -371,6 +378,11 @@ const OFFER_NAME_LATIN = {
   "威龙180":"Dragon 180", "威卡160":"Weika 160"
 };
 function offerName(model, lang) {
+  // 两轮货运车：中文界面显示中文名，其他语言显示拉丁名
+  if (typeof BIKES_2W_CARGO !== 'undefined') {
+    const c = BIKES_2W_CARGO.find(x => x.model === model);
+    if (c) return (lang === 'zh' && c.cn) ? c.cn : c.model;
+  }
   if (!lang || lang === 'zh') return model;
   return OFFER_NAME_LATIN[model] || model;
 }

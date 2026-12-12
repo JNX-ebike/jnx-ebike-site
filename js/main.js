@@ -240,6 +240,19 @@ function productCard2W(p, idx, featured) {
   </article>`;
 }
 
+function productCard2WCargo(p) {
+  const img = p.img || 'images/products/bike_2w_15.jpg';
+  const label = (currentLang === 'zh' && p.cn) ? p.cn : p.model;
+  const id = registerDetail(p, '2wcargo', img, 'prod.cargo2w');
+  return `<article class="product-card" data-type="2wcargo">
+    <div class="product-media">${pic(img, label, 720, 480, 'prod-img')}</div>
+    <div class="product-body">
+      <h3>${escapeHtml(label)}</h3>
+      ${detailBtn(id)}
+    </div>
+  </article>`;
+}
+
 function productCard3W(p, idx, tagIdx) {
   // idx 用于对应原始产品图片；tagIdx 保留兼容旧调用
   const img = TRI_IMAGES[idx % TRI_IMAGES.length];
@@ -296,6 +309,7 @@ function renderProducts() {
     // 展示顺序：2026 特供系列 → 两轮车 → 货运三轮 → 三轮客运（最后）
     BIKES_SPECIAL.forEach((p,i)=> html += productCardSpecial(p, i));
     BIKES_2W.forEach((p,i)=> html += productCard2W(p, i, false));
+    if (typeof BIKES_2W_CARGO !== 'undefined') BIKES_2W_CARGO.forEach(p=> html += productCard2WCargo(p));
     // 三轮车按 type 分组，保留原数组下标以对应正确的产品图片
     BIKES_3W.forEach((p,i)=>{ if (p.type === 'cargo')     html += productCard3W(p, i, 9); });
     BIKES_3W.forEach((p,i)=>{ if (p.type === 'passenger') html += productCard3W(p, i, 9); });

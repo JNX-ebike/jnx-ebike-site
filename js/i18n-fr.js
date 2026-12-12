@@ -125,6 +125,7 @@ window.__JNX_LANG = {
   "ct.code": "Code de crédit unifié",
   "pl.passenger": "Tricycles passagers",
   "pl.cargo": "Tricycles de fret",
+  "pl.cargo2w": "Deux-roues cargo",
   "pl.hint": "Tous les modèles sont personnalisables OEM/ODM. Les caractéristiques sont indicatives — envoyez-nous vos besoins pour un devis.",
   "ab.h1": "À propos de Juenengxing",
   "ab.p1": "Nanjing Juenengxing New Energy Technology Co., Ltd. (JNX EBIKE), fondée en 2026 à Nanjing (Jiangsu), est une entreprise technologique spécialisée dans la R&D et l'export de moyens de transport à énergie nouvelle.",
