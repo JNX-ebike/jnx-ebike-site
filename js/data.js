@@ -23,32 +23,35 @@ const COMPANY = {
 };
 
 // ---------- 两轮车产品 (真实车型 + 真实参数) ----------
-// 顺序与PDF页面严格对应：图02=page2(H8)...图21=page21(Yellow Bike)
+// 顺序与PDF页面严格对应：图02=page2(Dangkang / 当康)...图21=page21(Dijiang / 帝江)
 const BIKES_2W = [
-{ model:"H8",            battery:"48V/60V/72V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_02.jpg" },
-  { model:"GM8",           battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_03.jpg" },
-  { model:"Xiao Jiu",      battery:"48V/60V/72V 20Ah", motor:"27H High-Efficiency", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"National Standard, USB, 3-Speed", img:"images/products/bike_2w_05.jpg" },
-  { model:"Cangqiong",     battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"National Standard, USB, 3-Speed", img:"images/products/bike_2w_06.jpg" },
-  { model:"Divine Turtle", battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_07.jpg" },
-  { model:"V1",            battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_10.jpg" },
-  { model:"Kunlun",        battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_11.jpg" },
-  { model:"JNX S-03",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_14.jpg" },
-  { model:"JNX S-05",      battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_16.jpg" },
-  { model:"JNX S-06",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_17.jpg" },
-  { model:"Little Whirlwind", battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"18x2.5 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_19.jpg" },
-  { model:"Harley",        battery:"60V/72V 30Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Wide Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_20.jpg" },
-  { model:"Yellow Bike",   battery:"60V/72V 20Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_21.jpg" },
+{ model:"Dangkang", cn:"当康",            battery:"48V/60V/72V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_02.jpg" },
+  { model:"Fuzhu", cn:"夫诸",           battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_03.jpg" },
+  { model:"Bifang", cn:"毕方",      battery:"48V/60V/72V 20Ah", motor:"27H High-Efficiency", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"National Standard, USB, 3-Speed", img:"images/products/bike_2w_05.jpg" },
+  { model:"Jiliang", cn:"吉量",     battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"National Standard, USB, 3-Speed", img:"images/products/bike_2w_06.jpg" },
+  { model:"Xuangui", cn:"旋龟", battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_07.jpg" },
+  { model:"Jiuwei", cn:"九尾",            battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_10.jpg" },
+  { model:"Luwu", cn:"陆吾",        battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_11.jpg" },
+  { model:"Zouwu", cn:"驺吾",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_14.jpg" },
+  { model:"Chenghuang", cn:"乘黄",      battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"2.75-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_16.jpg" },
+  { model:"Tiangou", cn:"天狗",      battery:"48V/60V 20Ah", motor:"27H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_17.jpg" },
+  { model:"Qingniao", cn:"青鸟", battery:"48V/60V 20Ah", motor:"24H High-Efficiency", brake:"Front Disc", tire:"18x2.5 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_19.jpg" },
+  { model:"Yinglong", cn:"应龙",        battery:"60V/72V 30Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Wide Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_20.jpg" },
+  { model:"Dijiang", cn:"帝江",   battery:"60V/72V 20Ah", motor:"30H High-Efficiency", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed", img:"images/products/bike_2w_21.jpg" },
 ];
 
-// ---------- 两轮货运车（2026-12 新增，复用现有车型图片） ----------
+// ---------- 两轮货运车（2026-12；名字取《山海经》异兽） ----------
 const BIKES_2W_CARGO = [
-  { model:"Dali Wang",    cn:"大力王",  battery:"48V/60V 20Ah", motor:"27H High-Efficiency", ctrl:"12-tube 25A", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
+  // 鹿蜀 —《南山经》「其状如马而白首，其文如虎而赤尾……佩之宜子孙」：宜子孙、旺生意，走量入门款
+  { model:"Lushu",    cn:"鹿蜀", battery:"48V/60V 20Ah", motor:"27H High-Efficiency", ctrl:"12-tube 25A", brake:"Front Disc", tire:"Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
     img:"images/products/bike_cargo_15.jpg",
     spec:"48V/60V 20Ah · 27H motor · 12-tube 25A · front disc · tubeless tires · USB, dual remote alarm, 3-speed" },
-  { model:"Niu Mo Wang",  cn:"牛魔王",  battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
+  // 夔牛 —《大荒东经》「状如牛，苍身而无角，一足……其光如日月，其声如雷」：雷神之牛，力大无穷，顶配载重款
+  { model:"Kuiniu",   cn:"夔牛", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front & Rear Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
     img:"images/products/bike_cargo_25.jpg",
     spec:"60V/72V 30Ah · 30H motor · 12-tube 33A · front & rear disc · 3.00-10 tubeless · USB, dual remote alarm, 3-speed" },
-  { model:"Xiao Xiao Niu",cn:"小小牛",  battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
+  // 英招 —《西山经》「马身而人面，虎文而鸟翼，徇于四海」：巡行四海，续航远行
+  { model:"Yingzhao", cn:"英招", battery:"60V/72V 30Ah", motor:"30H High-Efficiency", ctrl:"12-tube 33A", brake:"Front Disc", tire:"3.00-10 Tubeless", extra:"USB, Dual Remote Alarm, 3-Speed",
     img:"images/products/bike_cargo_26.jpg",
     spec:"60V/72V 30Ah · 30H motor · 12-tube 33A · front disc · 3.00-10 tubeless · USB, dual remote alarm, 3-speed" }
 ];
@@ -377,10 +380,13 @@ const OFFER_NAME_LATIN = {
   "威龙180":"Dragon 180", "威卡160":"Weika 160"
 };
 function offerName(model, lang) {
-  // 两轮货运车：中文界面显示中文名，其他语言显示拉丁名
-  if (typeof BIKES_2W_CARGO !== 'undefined') {
-    const c = BIKES_2W_CARGO.find(x => x.model === model);
-    if (c) return (lang === 'zh' && c.cn) ? c.cn : c.model;
+  // 两轮车（含货运）：中文界面显示中文名，其他语言显示拼音/拉丁名
+  const pools = [];
+  if (typeof BIKES_2W !== 'undefined') pools.push(BIKES_2W);
+  if (typeof BIKES_2W_CARGO !== 'undefined') pools.push(BIKES_2W_CARGO);
+  for (let i = 0; i < pools.length; i++) {
+    const hit = pools[i].find(x => x.model === model);
+    if (hit) return (lang === 'zh' && hit.cn) ? hit.cn : hit.model;
   }
   if (!lang || lang === 'zh') return model;
   return OFFER_NAME_LATIN[model] || model;

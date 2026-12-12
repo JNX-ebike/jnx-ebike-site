@@ -230,11 +230,12 @@ function closeDetailModal() {
 function productCard2W(p, idx, featured) {
   // 每款车自带固定图片，避免增删车型时图片错位
   const img = p.img || `images/products/bike_2w_${String(idx+2).padStart(2,'0')}.jpg`;
+  const label = (currentLang === 'zh' && p.cn) ? p.cn : p.model;
   const id = registerDetail(p, '2w', img, 'prod.series2w');
   return `<article class="product-card" data-type="2w">
-    <div class="product-media">${pic(img, p.model, 720, 480, 'prod-img')}</div>
+    <div class="product-media">${pic(img, label, 720, 480, 'prod-img')}</div>
     <div class="product-body">
-      <h3>${escapeHtml(p.model)}</h3>
+      <h3>${escapeHtml(label)}</h3>
       ${detailBtn(id)}
     </div>
   </article>`;
