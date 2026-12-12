@@ -7,7 +7,7 @@
 // 国内访问该域名会超时，浏览器要等失败后才回退，反而比直连更慢，故改回同源。
 // 现在统一输出 WebP（体积约为 JPG 的一半），由 <picture> 自动兜底 JPG。
 // 图片缓存版本，与页面 rv 同步
-const IMG_RV = '20261212i';
+const IMG_RV = '20261212j';
 
 function pic(path, alt, w, h, cls) {
   const jpg = String(path).replace(/^\.\//, '');
