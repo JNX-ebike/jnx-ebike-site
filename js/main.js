@@ -14,7 +14,7 @@
      whatsapp_click   点击 WhatsApp
      phone_click      点击电话
    ============================================================ */
-const GA4_ID = '';   // ← 填你的 GA4 测量 ID，留空则不启用
+const GA4_ID = 'G-9PD77QD89C';   // JNX EBIKE 官网 GA4 媒体资源
 
 const JNX_GA4 = (function () {
   const ID = String(GA4_ID || '').trim();
@@ -58,7 +58,7 @@ document.addEventListener('click', function (e) {
 // 国内访问该域名会超时，浏览器要等失败后才回退，反而比直连更慢，故改回同源。
 // 现在统一输出 WebP（体积约为 JPG 的一半），由 <picture> 自动兜底 JPG。
 // 图片缓存版本，与页面 rv 同步
-const IMG_RV = '20261213a';
+const IMG_RV = '20261213b';
 
 function pic(path, alt, w, h, cls) {
   const jpg = String(path).replace(/^\.\//, '');
