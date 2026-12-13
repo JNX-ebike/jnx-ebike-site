@@ -41,6 +41,8 @@ window.__JNX_LANG = {
   "prod.3w": "Tricycles électriques",
   "prod.all": "Voir tous les modèles",
   "prod.inquire": "Se renseigner",
+  "prod.full": "Fiche technique complète",
+
   "prod.details": "Voir détails",
   "prod.specs": "Caractéristiques",
   "prod.close": "Fermer",
@@ -177,7 +179,8 @@ window.__JNX_LANG = {
   "ct.p3wc": "Tricycles de fret",
   "ct.pother": "Autre / indécis",
   "ct.submit": "Envoyer la demande",
-  "ct.note": "Nous gardons vos informations strictement confidentielles et ne les utilisons que pour répondre à votre demande.",
+  "ct.alt1": "Ou contactez-nous directement :",
+"ct.note": "Nous gardons vos informations strictement confidentielles et ne les utilisons que pour répondre à votre demande.",
   "ct.ok": "Envoyé avec succès ! Nous avons reçu votre demande et vous contacterons bientôt par e-mail ou téléphone.",
   "ct.sending": "Envoi en cours, veuillez patienter…",
   "ct.fail": "Échec de l'envoi. Veuillez réessayer plus tard ou nous écrire à sales@jnx-ebike.com",

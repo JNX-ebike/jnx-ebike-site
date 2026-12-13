@@ -41,6 +41,8 @@ window.__JNX_LANG = {
   "prod.3w": "Electric Three-Wheelers",
   "prod.all": "View All Models",
   "prod.inquire": "Inquire",
+  "prod.full": "Full specifications",
+
   "prod.details": "View Details",
   "prod.specs": "Specifications",
   "prod.close": "Close",
@@ -177,7 +179,8 @@ window.__JNX_LANG = {
   "ct.p3wc": "Cargo Three-Wheelers",
   "ct.pother": "Other / Undecided",
   "ct.submit": "Submit Inquiry",
-  "ct.note": "We keep your information strictly confidential and use it only to respond to your inquiry.",
+  "ct.alt1": "Or contact us directly:",
+"ct.note": "We keep your information strictly confidential and use it only to respond to your inquiry.",
   "ct.ok": "Submitted successfully! We've received your inquiry and will contact you by email or phone soon.",
   "ct.sending": "Sending, please wait…",
   "ct.fail": "Could not send. Please try again later, or email us directly at sales@jnx-ebike.com",

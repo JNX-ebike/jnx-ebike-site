@@ -169,8 +169,20 @@ function specRows(p, kind) {
 
 function registerDetail(p, kind, img, seriesKey) {
   const id = kind + '-' + encodeURIComponent(String(p.model));
-  DETAIL_DATA[id] = { model: p.model, cn: p.cn, specs: specRows(p, kind), img: img, seriesKey: seriesKey };
+  DETAIL_DATA[id] = { model: p.model, cn: p.cn, slug: slugifyModel(p.model), specs: specRows(p, kind), img: img, seriesKey: seriesKey };
   return id;
+}
+
+function slugifyModel(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'model';
+}
+
+// 有独立详情页的车型才输出链接（清单由 js/model-pages.js 提供）
+function modelPageLink(id) {
+  const d = DETAIL_DATA[id];
+  if (!d || !d.slug) return '';
+  if (typeof MODEL_PAGES === 'undefined' || !MODEL_PAGES.has(d.slug)) return '';
+  return '<a class="card-specs" href="models/' + d.slug + '.html"><span data-i18n="prod.full">Full specifications</span>' + ICONS.arrowRight + '</a>';
 }
 
 function detailBtn(id) {
@@ -265,7 +277,7 @@ function productCard2W(p, idx, featured) {
     <div class="product-media">${typeBadge(isMoto ? 'pl.2wmoto' : 'pl.2w')}${pic(img, label, 720, 480, 'prod-img')}</div>
     <div class="product-body">
       <h3>${escapeHtml(label)}</h3>
-      ${detailBtn(id)}
+      ${detailBtn(id)}${modelPageLink(id)}
     </div>
   </article>`;
 }
@@ -278,7 +290,7 @@ function productCard2WCargo(p) {
     <div class="product-media">${typeBadge('pl.cargo2w')}${pic(img, label, 720, 480, 'prod-img')}</div>
     <div class="product-body">
       <h3>${escapeHtml(label)}</h3>
-      ${detailBtn(id)}
+      ${detailBtn(id)}${modelPageLink(id)}
     </div>
   </article>`;
 }
@@ -293,7 +305,7 @@ function productCard3W(p, idx, tagIdx) {
     <div class="product-media">${typeBadge(badge)}${pic(img, p.model, 720, 480, 'prod-img')}</div>
     <div class="product-body">
       <h3>${escapeHtml(p.model)}</h3>
-      ${detailBtn(id)}
+      ${detailBtn(id)}${modelPageLink(id)}
     </div>
   </article>`;
 }
@@ -310,7 +322,7 @@ function productCardSpecial(p, idx) {
     <div class="product-media">${typeBadge(key)}${pic(p.img, label, 720, 480, 'prod-img')}</div>
     <div class="product-body">
       <h3>${escapeHtml(label)}</h3>
-      ${detailBtn(id)}
+      ${detailBtn(id)}${modelPageLink(id)}
     </div>
   </article>`;
 }
@@ -321,7 +333,7 @@ function productCardOffer(p, idx) {
     <div class="product-media">${pic(p.img, p.model, 720, 480, 'prod-img')}</div>
     <div class="product-body">
       <h3>${escapeHtml(offerName(p.model, currentLang))}</h3>
-      ${detailBtn(id)}
+      ${detailBtn(id)}${modelPageLink(id)}
     </div>
   </article>`;
 }
@@ -492,6 +504,17 @@ function initInteractions() {
         form.reset();
       } catch (err) {
         showMsg(t('ct.fail'), true);
+        // 兜底：FormSubmit 未激活 / 被广告拦截 / 网络不通时，用 mailto 把询盘送出去
+        try {
+          const fd = new FormData(form);
+          const body = Array.from(fd.entries())
+            .filter(([k]) => String(k).charAt(0) !== '_')
+            .map(([k, v]) => k + ': ' + v).join('\n');
+          const mail = 'mailto:sales@jnx-ebike.com'
+            + '?subject=' + encodeURIComponent('[JNX EBIKE] Website inquiry')
+            + '&body=' + encodeURIComponent(body + '\n\n---\nAuto-submit failed; sent from jnx-ebike.com');
+          window.location.href = mail;
+        } catch (e2) { /* 无邮件客户端时忽略，页面上的邮箱/WhatsApp 仍可点 */ }
       } finally {
         if (btn) { btn.disabled = false; }
       }

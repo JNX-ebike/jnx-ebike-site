@@ -12,6 +12,15 @@ const LANGS = [
 ];
 
 const I18N_RV = '20261211f';
+
+// 语言包目录：从本脚本自身 URL 推导，兼容 /models/ 等子目录页面
+const JNX_JS_BASE = (function () {
+  try {
+    const s = document.currentScript;
+    if (s && s.src) return s.src.replace(/js\/i18n\.js[^/]*$/, '');
+  } catch (e) { /* 忽略 */ }
+  return '';
+})();
 const I18N = {};
 
 function initialLang() {
@@ -37,7 +46,7 @@ function loadLang(code, done) {
     return;
   }
   const script = document.createElement('script');
-  script.src = 'js/i18n-' + code + '.js?rv=' + I18N_RV;
+  script.src = JNX_JS_BASE + 'js/i18n-' + code + '.js?rv=' + I18N_RV;
   script.dataset.langFile = code;
   script.onload = () => {
     I18N[code] = window.__JNX_LANG;

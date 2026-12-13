@@ -1,0 +1,2 @@
+// 已有独立详情页的车型（由 tools/generate_models.py 生成）
+const MODEL_PAGES = new Set(["dangkang","fuzhu","bifang","jiliang","xuangui","jiuwei","luwu","zouwu","chenghuang","tiangou","qingniao","yinglong","dijiang","baize","zhulong","qilin","xuanfeng","qiongqi","taotie","shangao","tuktuk-b6-6","tuktuk-b6s2-z26","tuktuk-b6s3-z26","tuktuk-b9h2-l26","tuktuk-b9l2-l26","tuktuk-c6s2-v","tuktuk-c9s2-l26","feike-g9-x1","yake-02-taxi","tuktuk-vigo","vewo-cargo","jx-01-cargo","jx-cargo","yake-07l","yake-07s","1-1-small-flatbed","1-8-wolf-canopy","1-6-warrior-dump","1-8-double-girder"]);

@@ -41,6 +41,8 @@ window.__JNX_LANG = {
   "prod.3w": "电动三轮车",
   "prod.all": "查看全部车型",
   "prod.inquire": "咨询详情",
+  "prod.full": "完整参数",
+
   "prod.details": "查看详情",
   "prod.specs": "参数详情",
   "prod.close": "关闭",
@@ -177,7 +179,8 @@ window.__JNX_LANG = {
   "ct.p3wc": "货运三轮车",
   "ct.pother": "其他/未确定",
   "ct.submit": "提交询价",
-  "ct.note": "我们承诺对您的信息严格保密，仅用于回复您的咨询。",
+  "ct.alt1": "或直接联系我们：",
+"ct.note": "我们承诺对您的信息严格保密，仅用于回复您的咨询。",
   "ct.ok": "提交成功！我们已收到您的询价，将尽快通过邮件或电话与您联系。",
   "ct.sending": "正在发送，请稍候…",
   "ct.fail": "发送失败，请稍后重试，或直接发邮件至 sales@jnx-ebike.com",
