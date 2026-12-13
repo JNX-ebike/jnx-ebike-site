@@ -2,12 +2,63 @@
    JNX EBIKE — 主交互脚本
    ============================================================ */
 
+/* ============================================================
+   GA4 埋点（可选开关）
+   ------------------------------------------------------------
+   把下方 GA4_ID 填成你的 GA4 测量 ID（形如 G-XXXXXXXXXX），
+   全站自动开始统计；保持空字符串则完全不加载 Google 脚本，
+   线上不产生任何 GA4 请求，也不影响站点速度。
+
+   事件：
+     generate_lead    询价表单提交成功（method 区分 form / mailto_fallback）
+     whatsapp_click   点击 WhatsApp
+     phone_click      点击电话
+   ============================================================ */
+const GA4_ID = '';   // ← 填你的 GA4 测量 ID，留空则不启用
+
+const JNX_GA4 = (function () {
+  const ID = String(GA4_ID || '').trim();
+  const enabled = /^G-[A-Z0-9]{4,20}$/i.test(ID);
+  if (enabled) {
+    window.dataLayer = window.dataLayer || [];
+    const gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', ID, { anonymize_ip: true });
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
+    document.head.appendChild(s);
+  }
+  return {
+    enabled: enabled,
+    track: function (name, params) {
+      if (!enabled || typeof window.gtag !== 'function') return;
+      try { window.gtag('event', name, params || {}); } catch (e) { /* 统计失败不影响页面 */ }
+    }
+  };
+})();
+
+// 点击事件用全局委托，兼容页脚 / 浮动按钮等运行时插入的链接
+document.addEventListener('click', function (e) {
+  if (!JNX_GA4.enabled) return;
+  const a = e.target && e.target.closest ? e.target.closest('a') : null;
+  if (!a) return;
+  const href = a.getAttribute('href') || '';
+  const label = (a.textContent || '').trim().slice(0, 40);
+  if (/wa\.me|whatsapp/i.test(href)) {
+    JNX_GA4.track('whatsapp_click', { link_url: href, link_text: label });
+  } else if (/^tel:/i.test(href)) {
+    JNX_GA4.track('phone_click', { link_url: href, link_text: label });
+  }
+}, true);
+
 // ---------- 图片：同源加载 + WebP 优先，JPG 兜底 ----------
 // 说明：曾用 jsDelivr 加速，但 jsDelivr 对本仓库的图片一律 301 到 raw.githubusercontent.com，
 // 国内访问该域名会超时，浏览器要等失败后才回退，反而比直连更慢，故改回同源。
 // 现在统一输出 WebP（体积约为 JPG 的一半），由 <picture> 自动兜底 JPG。
 // 图片缓存版本，与页面 rv 同步
-const IMG_RV = '20261212m';
+const IMG_RV = '20261213a';
 
 function pic(path, alt, w, h, cls) {
   const jpg = String(path).replace(/^\.\//, '');
@@ -502,8 +553,10 @@ function initInteractions() {
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         showMsg(t('ct.ok'), false);
         form.reset();
+        JNX_GA4.track('generate_lead', { method: 'form' });
       } catch (err) {
         showMsg(t('ct.fail'), true);
+        JNX_GA4.track('generate_lead', { method: 'mailto_fallback' });
         // 兜底：FormSubmit 未激活 / 被广告拦截 / 网络不通时，用 mailto 把询盘送出去
         try {
           const fd = new FormData(form);

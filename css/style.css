@@ -742,6 +742,7 @@ table.cat-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min
 .md-specs h2 { font-size: 24px; color: var(--primary); margin-bottom: 16px; font-weight: 800; }
 .md-cn { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
 .md-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.md-cta .btn { max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; }
 .btn-ghost { border: 2px solid var(--primary); color: var(--primary); background: #fff; }
 .btn-ghost:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
 .card-specs { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; margin-inline-start: 14px; font-size: 13px; font-weight: 700; color: var(--accent-dark); }
