@@ -1,6 +1,7 @@
 window.__JNX_LANG = {
   "nav.home": "首页",
   "nav.products": "产品中心",
+  "nav.applications": "应用场景",
   "nav.guides": "选购指南",
   "nav.about": "关于我们",
   "nav.contact": "联系我们",

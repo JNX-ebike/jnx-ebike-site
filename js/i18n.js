@@ -11,7 +11,7 @@ const LANGS = [
   { code: "fr", label: "Français", flag: "🇫🇷", dir: "ltr" }
 ];
 
-const I18N_RV = '20261220a';
+const I18N_RV = '20261220b';
 
 // 语言包目录：从本脚本自身 URL 推导，兼容 /models/ 等子目录页面
 const JNX_JS_BASE = (function () {
