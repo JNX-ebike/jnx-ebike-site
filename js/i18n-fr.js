@@ -1,6 +1,7 @@
 window.__JNX_LANG = {
   "nav.home": "Accueil",
   "nav.products": "Produits",
+  "nav.guides": "Guides",
   "nav.about": "À propos",
   "nav.contact": "Contact",
   "nav.quote": "Demander un devis",

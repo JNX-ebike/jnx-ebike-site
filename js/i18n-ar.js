@@ -1,6 +1,7 @@
 window.__JNX_LANG = {
   "nav.home": "الرئيسية",
   "nav.products": "المنتجات",
+  "nav.guides": "الدليل",
   "nav.about": "من نحن",
   "nav.contact": "اتصل بنا",
   "nav.quote": "طلب عرض سعر",
