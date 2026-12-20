@@ -451,6 +451,32 @@ function applyFilterState() {
   });
 }
 
+// FAQ 折叠（含键盘可访问状态）。长文翻译替换 main 后会再次调用 bindFaqs，
+// 新插入的按钮因此仍可点击；已绑定的按钮不会重复添加监听。
+let faqSeq = 0;
+const FAQ_BOUND = new WeakSet();
+function bindFaqs(root) {
+  (root || document).querySelectorAll('.faq-q').forEach(q => {
+    if (FAQ_BOUND.has(q)) return;
+    FAQ_BOUND.add(q);
+    q.setAttribute('type', 'button');
+    q.setAttribute('aria-expanded', 'false');
+    const answer = q.parentElement.querySelector('.faq-a');
+    if (answer) {
+      if (!answer.id) answer.id = 'faq-a' + (++faqSeq);
+      q.setAttribute('aria-controls', answer.id);
+      answer.setAttribute('aria-hidden', 'true');
+    }
+    q.addEventListener('click', () => {
+      const open = q.parentElement.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (answer) answer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    });
+  });
+}
+
+document.addEventListener('jnx:content-applied', () => bindFaqs(document));
+
 // ---------- 交互初始化 ----------
 function initInteractions() {
   // 语言切换
@@ -513,22 +539,7 @@ function initInteractions() {
     }
   });
 
-  // FAQ 折叠（含键盘可访问状态）
-  document.querySelectorAll('.faq-q').forEach((q, i) => {
-    q.setAttribute('type', 'button');
-    q.setAttribute('aria-expanded', 'false');
-    const answer = q.parentElement.querySelector('.faq-a');
-    if (answer) {
-      if (!answer.id) answer.id = 'faq-a' + (i + 1);
-      q.setAttribute('aria-controls', answer.id);
-      answer.setAttribute('aria-hidden', 'true');
-    }
-    q.addEventListener('click', ()=> {
-      const open = q.parentElement.classList.toggle('open');
-      q.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (answer) answer.setAttribute('aria-hidden', open ? 'false' : 'true');
-    });
-  });
+  bindFaqs(document);
 
   // 询价表单 —— 真实发信（FormSubmit.co AJAX，邮件直达 sales@jnx-ebike.com）
   const form = document.getElementById('inquiry-form');

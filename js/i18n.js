@@ -14,7 +14,7 @@ const LANGS = [
   { code: "he", label: "עברית", flag: "🇮🇱", dir: "rtl" }
 ];
 
-const I18N_RV = '20261220c';
+const I18N_RV = '20261220d';
 
 // 语言包目录：从本脚本自身 URL 推导，兼容 /models/ 等子目录页面
 const JNX_JS_BASE = (function () {
@@ -64,18 +64,58 @@ function t(key) {
          (I18N.en && I18N.en[key]) || key;
 }
 
+const LONG_ORIGINAL = {};
+const LONG_LOADING = {};
+const LONG_FAILED = {};
+
+// 长文页（guides / applications / 12 篇指南）的当前语言正文按需加载；英文为页面内原始正文。
+function loadLongContent(slug, lang) {
+  const key = slug + '|' + lang;
+  if (LONG_LOADING[key] || LONG_FAILED[key]) return;
+  LONG_LOADING[key] = true;
+  const script = document.createElement('script');
+  script.src = JNX_JS_BASE + 'i18n-content/' + slug + '.' + lang + '.js?rv=' + I18N_RV;
+  script.dataset.longFile = key;
+  script.onload = function () { delete LONG_LOADING[key]; applyI18n(); };
+  script.onerror = function () { delete LONG_LOADING[key]; LONG_FAILED[key] = true; };
+  document.head.appendChild(script);
+}
+
 function applyI18n() {
   if (!I18N[currentLang]) return;
   const langMeta = LANGS.find(l => l.code === currentLang);
   const langDir = langMeta ? langMeta.dir : 'ltr';
-  // 长文指南/应用页正文仍为英文：切到未翻译语言（尤其 RTL 的 ar/fa/he）时
-  // 只有站点外壳用当前语言方向，正文区保持 lang="en" dir="ltr"，避免把英文按 RTL 排。
+  const mainEl = document.querySelector('main');
+  const longSlug = document.body ? document.body.getAttribute('data-longform') : null;
+  let longApplied = true;
+  if (longSlug && mainEl) {
+    if (!(longSlug in LONG_ORIGINAL)) LONG_ORIGINAL[longSlug] = mainEl.innerHTML;
+    if (currentLang === 'en') {
+      if (mainEl.innerHTML !== LONG_ORIGINAL[longSlug]) {
+        mainEl.innerHTML = LONG_ORIGINAL[longSlug];
+        document.dispatchEvent(new CustomEvent('jnx:content-applied', { detail: { lang: currentLang, slug: longSlug } }));
+      }
+      mainEl.dataset.longLang = 'en';
+    } else {
+      const longPack = window.__JNX_LONG_CONTENT && window.__JNX_LONG_CONTENT[longSlug + '|' + currentLang];
+      if (longPack) {
+        if (mainEl.innerHTML !== longPack) {
+          mainEl.innerHTML = longPack;
+          document.dispatchEvent(new CustomEvent('jnx:content-applied', { detail: { lang: currentLang, slug: longSlug } }));
+        }
+        mainEl.dataset.longLang = currentLang;
+      } else {
+        longApplied = false;
+        loadLongContent(longSlug, currentLang);
+      }
+    }
+  }
+  // 长文翻译包加载中/加载失败时先回退英文正文；翻译到位后正文与外壳都按当前语言方向排版。
   const contentLang = document.body ? document.body.getAttribute('data-content-lang') : null;
-  const bodyForeign = !!(contentLang && contentLang !== currentLang);
+  const bodyForeign = !!(contentLang && contentLang !== currentLang && !longApplied);
   document.documentElement.lang = currentLang;
   document.documentElement.dir = bodyForeign ? 'ltr' : langDir;
   document.body.setAttribute('dir', bodyForeign ? 'ltr' : langDir);
-  const mainEl = document.querySelector('main');
   if (mainEl) {
     if (bodyForeign) { mainEl.setAttribute('lang', contentLang); mainEl.setAttribute('dir', 'ltr'); }
     else { mainEl.removeAttribute('lang'); mainEl.removeAttribute('dir'); }
