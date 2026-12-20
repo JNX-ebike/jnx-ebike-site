@@ -1,5 +1,5 @@
 /* ============================================================
-   JNX EBIKE — 多语言核心 (中/英/俄/阿/法)
+   JNX EBIKE — 多语言核心 (中/英/俄/阿/法/波斯/土耳其/希伯来)
    词典按语言拆分到 js/i18n-<code>.js，首屏只加载当前语言
    ============================================================ */
 
@@ -8,10 +8,13 @@ const LANGS = [
   { code: "en", label: "English", flag: "🇬🇧", dir: "ltr" },
   { code: "ru", label: "Русский", flag: "🇷🇺", dir: "ltr" },
   { code: "ar", label: "العربية", flag: "🇸🇦", dir: "rtl" },
-  { code: "fr", label: "Français", flag: "🇫🇷", dir: "ltr" }
+  { code: "fr", label: "Français", flag: "🇫🇷", dir: "ltr" },
+  { code: "fa", label: "فارسی", flag: "🇮🇷", dir: "rtl" },
+  { code: "tr", label: "Türkçe", flag: "🇹🇷", dir: "ltr" },
+  { code: "he", label: "עברית", flag: "🇮🇱", dir: "rtl" }
 ];
 
-const I18N_RV = '20261220b';
+const I18N_RV = '20261220c';
 
 // 语言包目录：从本脚本自身 URL 推导，兼容 /models/ 等子目录页面
 const JNX_JS_BASE = (function () {
@@ -63,10 +66,32 @@ function t(key) {
 
 function applyI18n() {
   if (!I18N[currentLang]) return;
-  document.documentElement.lang = currentLang;
   const langMeta = LANGS.find(l => l.code === currentLang);
-  document.documentElement.dir = langMeta ? langMeta.dir : 'ltr';
-  document.body.setAttribute('dir', langMeta ? langMeta.dir : 'ltr');
+  const langDir = langMeta ? langMeta.dir : 'ltr';
+  // 长文指南/应用页正文仍为英文：切到未翻译语言（尤其 RTL 的 ar/fa/he）时
+  // 只有站点外壳用当前语言方向，正文区保持 lang="en" dir="ltr"，避免把英文按 RTL 排。
+  const contentLang = document.body ? document.body.getAttribute('data-content-lang') : null;
+  const bodyForeign = !!(contentLang && contentLang !== currentLang);
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = bodyForeign ? 'ltr' : langDir;
+  document.body.setAttribute('dir', bodyForeign ? 'ltr' : langDir);
+  const mainEl = document.querySelector('main');
+  if (mainEl) {
+    if (bodyForeign) { mainEl.setAttribute('lang', contentLang); mainEl.setAttribute('dir', 'ltr'); }
+    else { mainEl.removeAttribute('lang'); mainEl.removeAttribute('dir'); }
+  }
+  if (bodyForeign) {
+    // 外壳（导航/页脚）仍按当前语言方向排版
+    const hdr = document.querySelector('.site-header');
+    if (hdr) hdr.setAttribute('dir', langDir);
+    const ftr = document.querySelector('.site-footer');
+    if (ftr) ftr.setAttribute('dir', langDir);
+  } else {
+    const hdr = document.querySelector('.site-header');
+    if (hdr) hdr.removeAttribute('dir');
+    const ftr = document.querySelector('.site-footer');
+    if (ftr) ftr.removeAttribute('dir');
+  }
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     el.textContent = t(el.getAttribute('data-i18n'));
