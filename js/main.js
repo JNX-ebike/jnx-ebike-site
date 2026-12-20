@@ -327,7 +327,7 @@ function productCard2W(p, idx, featured) {
   return `<article class="product-card" data-type="${p.type || '2w'}">
     <div class="product-media">${typeBadge(isMoto ? 'pl.2wmoto' : 'pl.2w')}${pic(img, label, 720, 480, 'prod-img')}</div>
     <div class="product-body">
-      <h3>${escapeHtml(label)}</h3>
+      <h3 translate="no" class="notranslate">${escapeHtml(label)}</h3>
       ${detailBtn(id)}${modelPageLink(id)}
     </div>
   </article>`;
@@ -340,7 +340,7 @@ function productCard2WCargo(p) {
   return `<article class="product-card" data-type="2wcargo">
     <div class="product-media">${typeBadge('pl.cargo2w')}${pic(img, label, 720, 480, 'prod-img')}</div>
     <div class="product-body">
-      <h3>${escapeHtml(label)}</h3>
+      <h3 translate="no" class="notranslate">${escapeHtml(label)}</h3>
       ${detailBtn(id)}${modelPageLink(id)}
     </div>
   </article>`;
@@ -355,7 +355,7 @@ function productCard3W(p, idx, tagIdx) {
   return `<article class="product-card" data-type="${dt}">
     <div class="product-media">${typeBadge(badge)}${pic(img, p.model, 720, 480, 'prod-img')}</div>
     <div class="product-body">
-      <h3>${escapeHtml(p.model)}</h3>
+      <h3 translate="no" class="notranslate">${escapeHtml(p.model)}</h3>
       ${detailBtn(id)}${modelPageLink(id)}
     </div>
   </article>`;
@@ -372,7 +372,7 @@ function productCardSpecial(p, idx) {
   return `<article class="product-card" data-type="special">
     <div class="product-media">${typeBadge(key)}${pic(p.img, label, 720, 480, 'prod-img')}</div>
     <div class="product-body">
-      <h3>${escapeHtml(label)}</h3>
+      <h3 translate="no" class="notranslate">${escapeHtml(label)}</h3>
       ${detailBtn(id)}${modelPageLink(id)}
     </div>
   </article>`;
@@ -383,7 +383,7 @@ function productCardOffer(p, idx) {
   return `<article class="product-card" data-type="offer">
     <div class="product-media">${pic(p.img, p.model, 720, 480, 'prod-img')}</div>
     <div class="product-body">
-      <h3>${escapeHtml(offerName(p.model, currentLang))}</h3>
+      <h3 translate="no" class="notranslate">${escapeHtml(offerName(p.model, currentLang))}</h3>
       ${detailBtn(id)}${modelPageLink(id)}
     </div>
   </article>`;
