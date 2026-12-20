@@ -90,16 +90,16 @@
             <p data-i18n="ct.p1">Whether you're looking for a supplier, custom models, or a long-term partnership, we'd love to hear from you.</p>
             <div class="contact-item">
               <span class="ci-icon" data-icon="map"></span>
-              <div><h4 data-i18n="ct.addr">Company Address</h4><p id="addr-zh" style="font-weight:500;font-size:14px;color:var(--text-mid)"></p><p id="addr-en" style="font-weight:500;font-size:14px;color:var(--text-mid);margin-top:4px"></p></div>
+              <div><h3 data-i18n="ct.addr">Company Address</h3><p id="addr-zh" style="font-weight:500;font-size:14px;color:var(--text-mid)"></p><p id="addr-en" style="font-weight:500;font-size:14px;color:var(--text-mid);margin-top:4px"></p></div>
             </div>
             <div class="contact-item">
               <span class="ci-icon" data-icon="mail"></span>
-              <div><h4 data-i18n="ct.email">Email</h4><a href="mailto:sales@jnx-ebike.com">sales@jnx-ebike.com</a></div>
+              <div><h3 data-i18n="ct.email">Email</h3><a href="mailto:sales@jnx-ebike.com">sales@jnx-ebike.com</a></div>
             </div>
             <div class="contact-item">
               <span class="ci-icon" data-icon="phone"></span>
               <div>
-                <h4 data-i18n="ct.phone">Phone / WhatsApp</h4>
+                <h3 data-i18n="ct.phone">Phone / WhatsApp</h3>
                 <p style="font-weight:600;font-size:15px;color:var(--text-mid)">
                   <a href="tel:+85259642358">+852 5964 2358</a>
                   · <a href="https://wa.me/85259642358" target="_blank" rel="noopener">WhatsApp</a>
@@ -109,7 +109,7 @@
             </div>
             <div class="contact-item">
               <span class="ci-icon" data-icon="clock"></span>
-              <div><h4 data-i18n="ct.hours">Business Hours</h4><p data-i18n="ct.hoursv" style="font-size:14px">Mon - Sat 09:00 - 18:00 (GMT+8)</p></div>
+              <div><h3 data-i18n="ct.hours">Business Hours</h3><p data-i18n="ct.hoursv" style="font-size:14px">Mon - Sat 09:00 - 18:00 (GMT+8)</p></div>
             </div>
             <div style="margin-top:30px;padding:18px;background:var(--bg-alt);border-radius:10px;border:1px solid var(--border)">
               <div style="font-size:12px;color:var(--muted);margin-bottom:6px" data-i18n="ct.code">Unified Social Credit Code</div>
@@ -131,17 +131,17 @@
               <input type="hidden" name="_next" value="https://jnx-ebike.com/contact.html?sent=1">
               <div class="honey-pot" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
               <div class="form-row">
-                <div class="form-group"><label><span data-i18n="ct.name">Your Name</span> <span class="req">*</span></label><input type="text" name="name" required placeholder="John Smith"></div>
-                <div class="form-group"><label><span data-i18n="ct.company">Company Name</span></label><input type="text" name="company" placeholder="Company Name"></div>
+                <div class="form-group"><label for="f-name"><span data-i18n="ct.name">Your Name</span> <span class="req">*</span></label><input id="f-name" type="text" name="name" required placeholder="John Smith"></div>
+                <div class="form-group"><label for="f-company"><span data-i18n="ct.company">Company Name</span></label><input id="f-company" type="text" name="company" placeholder="Company Name"></div>
               </div>
               <div class="form-row">
-                <div class="form-group"><label><span data-i18n="ct.email2">Email</span> <span class="req">*</span></label><input type="email" name="email" required placeholder="john@company.com"></div>
-                <div class="form-group"><label><span data-i18n="ct.phone2">Phone / WhatsApp</span></label><input type="tel" name="phone" placeholder="+92 300 0000000"></div>
+                <div class="form-group"><label for="f-email"><span data-i18n="ct.email2">Email</span> <span class="req">*</span></label><input id="f-email" type="email" name="email" required placeholder="john@company.com"></div>
+                <div class="form-group"><label for="f-phone"><span data-i18n="ct.phone2">Phone / WhatsApp</span></label><input id="f-phone" type="tel" name="phone" placeholder="+92 300 0000000"></div>
               </div>
               <div class="form-row">
-                <div class="form-group"><label><span data-i18n="ct.country">Target Country / Market</span></label><input type="text" name="country" placeholder="e.g. Pakistan, UAE, Nigeria"></div>
-                <div class="form-group"><label><span data-i18n="ct.product">Product of Interest</span></label>
-                  <select name="product">
+                <div class="form-group"><label for="f-country"><span data-i18n="ct.country">Target Country / Market</span></label><input id="f-country" type="text" name="country" placeholder="e.g. Pakistan, UAE, Nigeria"></div>
+                <div class="form-group"><label for="f-product"><span data-i18n="ct.product">Product of Interest</span></label>
+                  <select id="f-product" name="product">
                     <option value="" data-i18n="ct.select">Please select</option>
                     <option value="2w" data-i18n="ct.p2w">Electric Two-Wheelers</option>
                     <option value="3wp" data-i18n="ct.p3wp">Passenger Three-Wheelers</option>
@@ -150,8 +150,8 @@
                   </select>
                 </div>
               </div>
-              <div class="form-group"><label><span data-i18n="ct.qty">Estimated Quantity</span></label>
-                <select name="qty">
+              <div class="form-group"><label for="f-qty"><span data-i18n="ct.qty">Estimated Quantity</span></label>
+                <select id="f-qty" name="qty">
                   <option value="" data-i18n="ct.select">Please select</option>
                   <option value="1-50" data-i18n="ct.q1">1 - 50 units</option>
                   <option value="50-200" data-i18n="ct.q2">50 - 200 units</option>
@@ -159,7 +159,7 @@
                   <option value="500+" data-i18n="ct.q4">500+ units</option>
                 </select>
               </div>
-              <div class="form-group"><label><span data-i18n="ct.msg">Your Requirements</span></label><textarea name="message" placeholder="Tell us about your market, required specifications, order quantity, etc."></textarea></div>
+              <div class="form-group"><label for="f-message"><span data-i18n="ct.msg">Your Requirements</span></label><textarea id="f-message" name="message" placeholder="Tell us about your market, required specifications, order quantity, etc."></textarea></div>
               <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="ct.submit">Submit Inquiry</button>
               <p class="form-note" data-i18n="ct.note">We keep your information strictly confidential and use it only to respond to your inquiry.</p>
               <div class="form-msg" id="form-msg"></div>
@@ -198,15 +198,15 @@
           <p data-i18n="footer.desc">Nanjing Juenengxing New Energy Technology Co., Ltd. — a professional manufacturer and exporter of electric two-wheelers and three-wheelers.</p>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footer.quick">Quick Links</h4>
+          <h3 data-i18n="footer.quick">Quick Links</h3>
           <a href="index.html" data-i18n="nav.home">Home</a><a href="products.html" data-i18n="nav.products">Products</a><a href="applications.html" data-i18n="nav.applications">Applications</a><a href="guides.html" data-i18n="nav.guides">Guides</a><a href="about.html" data-i18n="nav.about">About Us</a><a href="contact.html" data-i18n="nav.contact">Contact</a>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footer.cat">Product Categories</h4>
+          <h3 data-i18n="footer.cat">Product Categories</h3>
           <a href="electric-cargo-tricycle.html">Cargo Tricycles</a><a href="electric-passenger-tricycle.html">Passenger Tricycles</a><a href="electric-two-wheeler.html">Electric Two-Wheelers</a><a href="electric-dump-tricycle.html">Dump Tricycles</a><a href="electric-tricycle-with-canopy.html">Canopy &amp; Closed Body</a><a href="oem-odm-electric-tricycle.html">OEM / ODM Service</a><a href="contact.html" data-i18n="nav.quote">Get a Quote</a>
         </div>
         <div class="footer-col footer-contact">
-          <h4 data-i18n="footer.contact">Contact Us</h4>
+          <h3 data-i18n="footer.contact">Contact Us</h3>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Room 6437, Block A, Guoke JunTong Phoenix City, No.9 Shengqi Lane, Gulou District, Nanjing, Jiangsu, China</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg><span>WhatsApp: <a href="tel:+85259642358">+852 5964 2358</a> · <a href="https://wa.me/85259642358" target="_blank" rel="noopener">Chat</a><br>WeChat: <a href="tel:+8615951022288">+86 159 5102 2288</a></span></li>
@@ -236,6 +236,6 @@
       if(ae) ae.textContent=COMPANY.addressEn;
     });
   </script>
-  <a class="jnx-wa-float" href="https://wa.me/85259642358" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  <div role="region" aria-label="WhatsApp contact"><a class="jnx-wa-float" href="https://wa.me/85259642358" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></a></div>
 </body>
 </html>

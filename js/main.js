@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    JNX EBIKE — 主交互脚本
    ============================================================ */
 
@@ -58,7 +58,7 @@ document.addEventListener('click', function (e) {
 // 国内访问该域名会超时，浏览器要等失败后才回退，反而比直连更慢，故改回同源。
 // 现在统一输出 WebP（体积约为 JPG 的一半），由 <picture> 自动兜底 JPG。
 // 图片缓存版本，与页面 rv 同步
-const IMG_RV = '20261213b';
+const IMG_RV = '20261220c';
 
 function pic(path, alt, w, h, cls) {
   const jpg = String(path).replace(/^\.\//, '');
@@ -134,21 +134,21 @@ function injectLayout() {
           <p data-i18n="footer.desc"></p>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footer.quick"></h4>
+          <h3 data-i18n="footer.quick"></h3>
           <a href="index.html" data-i18n="nav.home"></a>
           <a href="products.html" data-i18n="nav.products"></a>
           <a href="about.html" data-i18n="nav.about"></a>
           <a href="contact.html" data-i18n="nav.contact"></a>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footer.cat"></h4>
+          <h3 data-i18n="footer.cat"></h3>
           <a href="products.html" data-i18n="pl.special"></a>
           <a href="products.html" data-i18n="prod.2w"></a>
           <a href="products.html" data-i18n="prod.3w"></a>
           <a href="contact.html" data-i18n="nav.quote"></a>
         </div>
         <div class="footer-col footer-contact">
-          <h4 data-i18n="footer.contact"></h4>
+          <h3 data-i18n="footer.contact"></h3>
           <ul>
             <li>${ICONS.map}<span>${COMPANY.addressEn}</span></li>
             <li>${ICONS.phone}<span>WhatsApp: <a href="tel:+85259642358">${COMPANY.phone}</a> · <a href="${COMPANY.whatsapp}" target="_blank" rel="noopener">Chat</a><br>WeChat: <a href="tel:+8615951022288">${COMPANY.wechat}</a></span></li>
@@ -170,7 +170,7 @@ function injectLayout() {
   if (f && !f.querySelector('.site-footer')) f.innerHTML = footer;
   if (!document.querySelector('.jnx-wa-float')) {
     document.body.insertAdjacentHTML('beforeend',
-      `<a class="jnx-wa-float" href="${COMPANY.whatsapp}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${ICONS.phone}</a>`);
+      `<div role="region" aria-label="WhatsApp contact"><a class="jnx-wa-float" href="${COMPANY.whatsapp}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${ICONS.phone}</a></div>`);
   }
 }
 
@@ -193,8 +193,10 @@ function specRows(p, kind) {
     let config = p.config;
     let note = p.note;
     if (typeof currentLang !== 'undefined' && currentLang !== 'zh' &&
-        typeof OFFER_I18N !== 'undefined' && OFFER_I18N[currentLang]) {
-      const tr = OFFER_I18N[currentLang][p.model];
+        typeof OFFER_I18N !== 'undefined') {
+      // 新增语种若暂未提供 OFFER_I18N，回退英文，不能再露出中文原始配置
+      const tr = (OFFER_I18N[currentLang] && OFFER_I18N[currentLang][p.model]) ||
+                 (OFFER_I18N.en && OFFER_I18N.en[p.model]);
       if (tr) {
         config = tr.config || config;
         note = (tr.note !== undefined) ? tr.note : note;
@@ -305,13 +307,13 @@ function closeDetailModal() {
 function typeBadge(key) {
   const MAP = {
     'pl.passenger': '#2563eb',   // 客运三轮
-    'pl.cargo':     '#0d9488',   // 货运三轮
+    'pl.cargo':     '#0f766e',   // 货运三轮
     'pl.dump':      '#b45309',   // 自卸三轮
     'pl.cargo2w':   '#0e7490',   // 两轮货运
     'pl.2w':        '#475569',   // 普通两轮
     'pl.2wmoto':    '#6d28d9',   // 电摩
     'pl.speed':     '#dc2626',   // 特供·竞速
-    'pl.storm':     '#0891b2',   // 特供·飓风
+    'pl.storm':     '#0e7490',   // 特供·飓风
     'pl.aurora':    '#7c3aed'    // 特供·极光
   };
   if (!MAP[key]) return '';
