@@ -880,3 +880,22 @@ table.cat-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min
 /* 正文为英文的长文页在 RTL 语言下保持左对齐 */
 main[dir="ltr"] { text-align: left; }
 main[dir="ltr"] .article-body, main[dir="ltr"] .guide-card { text-align: left; }
+
+/* ===== Homepage PECRON-inspired modules (2026-12-21) ===== */
+.home-apps .app-hub-grid { gap: 16px; }
+.home-apps .app-body { padding: 16px 16px 18px; gap: 7px; }
+.home-apps .app-body h3 { font-size: 18px; }
+.home-apps .app-body p { font-size: 13.5px; }
+.home-apps .app-card { height: 100%; }
+@media (min-width: 1120px) {
+  .home-apps .app-hub-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .home-apps .app-body h3 { font-size: 16.5px; }
+  .home-apps .app-body p { font-size: 13px; }
+}
+.home-guides .guide-card p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.home-guides .guide-card { height: 100%; }
+.home-video .video-points { display: grid; gap: 12px; margin: 22px 0 26px; }
+.home-video .video-points li { padding-left: 16px; border-left: 3px solid var(--accent); display: flex; flex-direction: column; gap: 2px; }
+.home-video .video-points b { font-size: 14.5px; font-weight: 700; color: var(--primary); }
+.home-video .video-points span { font-size: 13px; color: var(--muted); }
+.home-video .video-visual video { cursor: pointer; }
