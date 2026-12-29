@@ -110,14 +110,14 @@ const BIKES_2W_CARGO = [
 // ---------- 三轮车产品 (真实车型 + 真实参数) ----------
 const BIKES_3W = [
   // ===== 客运三轮（全棚封闭式 / 敞篷观光出租车）=====
-  { model:"TUKTUK B6-6",      size:"2700×1250×1750mm", motor:"72V / 2000W-3000W", brake:"Front 130 / Rear 180 Drum", tire:"4.00-12", weight:"300 kg", type:"passenger", img:"images/products/tc_image7.jpg" },
-  { model:"TUKTUK B6S2-Z26",  size:"2650×1260×1780mm", motor:"72V / 2000W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12", weight:"315 kg", type:"passenger", img:"images/products/tc_image10.jpg" },
-  { model:"TUKTUK B6S3-Z26",  size:"2650×1260×1780mm", motor:"72V / 2000W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12 / 125/65-12", weight:"340 kg", type:"passenger", img:"images/products/tc_image8.jpg" },
-  { model:"TUKTUK B9H2-L26",  size:"2980×1260×1820mm", motor:"72V / 2500W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12", weight:"370 kg", type:"passenger", img:"images/products/tc_image6.jpg" },
-  { model:"TUKTUK B9L2-L26",  size:"3300×1260×1820mm", motor:"72V / 2500W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12 / 125/65-12", weight:"370 kg", type:"passenger", img:"images/products/tc_image3.jpg" },
-  { model:"TUKTUK C6S2-V",    size:"2600×1330×1900mm", motor:"72V / 2000W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"125/65-12 Tubeless", weight:"350 kg", type:"passenger", img:"images/products/tc_image9.jpg" },
-  { model:"TUKTUK C9S2-L26",  size:"3430×1350×1860mm", motor:"72V / 2500W-3000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"135/65-12 Tubeless", weight:"370 kg", type:"passenger", img:"images/products/tc_image11.jpg" },
-  { model:"Feike G9-X1",      size:"2980×1260×1760mm", motor:"72V / 2500W-3000W", brake:"Front Disc 220 / Rear 220", tire:"4.00-12", weight:"350 kg", type:"passenger", img:"images/products/tc_image4.jpg" },
+  { model:"TUKTUK B6-6",      size:"2700×1250×1750mm", motor:"72V / 1,500W / 2,000W / 3,000W", brake:"Front 130 / Rear 180 Drum", tire:"4.00-12", weight:"300 kg", type:"passenger", img:"images/products/tc_image7.jpg" },
+  { model:"TUKTUK B6S2-Z26",  size:"2650×1260×1780mm", motor:"72V / 1,500W / 2,000W / 3,000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12", weight:"315 kg", type:"passenger", img:"images/products/tc_image10.jpg" },
+  { model:"TUKTUK B6S3-Z26",  size:"2650×1260×1780mm", motor:"72V / 1,500W / 2,000W / 3,000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12 / 125/65-12", weight:"340 kg", type:"passenger", img:"images/products/tc_image8.jpg" },
+  { model:"TUKTUK B9H2-L26",  size:"2980×1260×1820mm", motor:"72V / 1,500W / 2,000W / 3,000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12", weight:"370 kg", type:"passenger", img:"images/products/tc_image6.jpg" },
+  { model:"TUKTUK B9L2-L26",  size:"3300×1260×1820mm", motor:"72V / 1,500W / 2,000W / 3,000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"4.00-12 / 125/65-12", weight:"370 kg", type:"passenger", img:"images/products/tc_image3.jpg" },
+  { model:"TUKTUK C6S2-V",    size:"2600×1330×1900mm", motor:"72V / 1,500W / 2,000W / 3,000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"125/65-12 Tubeless", weight:"350 kg", type:"passenger", img:"images/products/tc_image9.jpg" },
+  { model:"TUKTUK C9S2-L26",  size:"3430×1350×1860mm", motor:"72V / 1,500W / 2,000W / 3,000W", brake:"Front 180 / Rear 220 Oil Drum", tire:"135/65-12 Tubeless", weight:"370 kg", type:"passenger", img:"images/products/tc_image11.jpg" },
+  { model:"Feike G9-X1",      size:"2980×1260×1760mm", motor:"72V / 1,500W / 2,000W / 3,000W", brake:"Front Disc 220 / Rear 220", tire:"4.00-12", weight:"350 kg", type:"passenger", img:"images/products/tc_image4.jpg" },
   { model:"Yake 02 Taxi",     size:"2850×1010×1890mm", motor:"1200W / 1500W", brake:"Front 130 / Rear 160 Drum", tire:"4.00-12", weight:"255 kg", type:"passenger", img:"images/products/tc_image16.jpg" },
   { model:"TUKTUK VIGO",      size:"3000×1050×1810mm", motor:"1500W / 1800W", brake:"Front Disc 220 / Rear Drum", tire:"4.00-12", weight:"255 kg", type:"passenger", img:"images/products/tc_image12.jpg" },
   // ===== 货运三轮（平板 / 栏板 / 篷布货箱，含封闭驾驶室款）=====
@@ -415,8 +415,7 @@ const SPEC_ZH = {
   "60V/72V 1800W-2000W": "60V/72V 1800W-2000W",
   "60V/72V 20Ah": "60V/72V 20Ah",
   "60V/72V 30Ah": "60V/72V 30Ah",
-  "72V / 2000W-3000W": "72V / 2000W-3000W",
-  "72V / 2500W-3000W": "72V / 2500W-3000W",
+  "72V / 1,500W / 2,000W / 3,000W": "72V / 1,500W / 2,000W / 3,000W",
   "72V/32Ah": "72V/32Ah",
   "12-tube 30A controller, hydraulic suspension, USB, dual alarm, 3-speed": "12 管 30A 控制器、液压减震、USB、双遥控报警、三档变速",
   "12-tube 33A controller, hydraulic suspension, USB, dual alarm, 3-speed": "12 管 33A 控制器、液压减震、USB、双遥控报警、三档变速",
